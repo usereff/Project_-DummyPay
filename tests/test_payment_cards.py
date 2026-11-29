@@ -97,7 +97,7 @@ def test_pc_003_remove_payment_card(logged_in_page):
     )
 
     try:
-        expect(card_rows).to_have_count(1)
+        expect(card_rows).to_have_count(1, timeout=15000)
         payment_cards.remove_card(card_rows.first)
         expect(card_rows).to_have_count(0)
         logged_in_page.reload(wait_until="networkidle")

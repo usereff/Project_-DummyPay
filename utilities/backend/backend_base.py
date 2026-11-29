@@ -1,3 +1,6 @@
+from threading import Lock
+from time import monotonic
+
 import requests
 
 from utilities.config import DUMMYPAY_ANON_KEY
@@ -5,6 +8,7 @@ from utilities.config import DUMMYPAY_ANON_KEY
 
 API_BASE_URL = "https://vtimmqlnyoyxiwczfdwf.supabase.co"
 REQUEST_TIMEOUT = 15
+TOKEN_EXPIRY_BUFFER = 30
 
 
 class ApiError(Exception):
@@ -29,6 +33,9 @@ class ApiError(Exception):
 class BackendBase:
     """Small authenticated client for the documented DummyPay REST API."""
 
+    _token_cache = {}
+    _token_cache_lock = Lock()
+
     def __init__(self):
         if not DUMMYPAY_ANON_KEY:
             raise ValueError(
@@ -43,13 +50,29 @@ class BackendBase:
         self.http.close()
 
     def sign_in(self, email: str, password: str) -> dict:
-        response = self.http.post(
-            f"{self.base_url}/auth/v1/token",
-            params={"grant_type": "password"},
-            json={"email": email, "password": password},
-            timeout=REQUEST_TIMEOUT,
-        )
-        session = self._check(response)
+        cache_key = (self.base_url, DUMMYPAY_ANON_KEY, email)
+        with self._token_cache_lock:
+            cached = self._token_cache.get(cache_key)
+            if cached and cached[1] > monotonic():
+                session = cached[0]
+            else:
+                print('Sign in called')
+                response = self.http.post(
+                    f"{self.base_url}/auth/v1/token",
+                    params={"grant_type": "password"},
+                    json={"email": email, "password": password},
+                    timeout=REQUEST_TIMEOUT,
+                )
+                session = self._check(response)
+                expires_in = session.get("expires_in")
+                if isinstance(expires_in, (int, float)) and expires_in > 0:
+                    cache_duration = expires_in - TOKEN_EXPIRY_BUFFER
+                    if cache_duration > 0:
+                        self._token_cache[cache_key] = (
+                            session,
+                            monotonic() + cache_duration,
+                        )
+
         self.http.headers["Authorization"] = (
             f"Bearer {session['access_token']}"
         )
@@ -70,6 +93,13 @@ class BackendBase:
             timeout=REQUEST_TIMEOUT,
         )
         return self._check(response)
+
+    def get_wallets(self):
+        """Read the authenticated user's wallets."""
+        return self.select(
+            "wallets",
+            select="id,currency,balance_minor",
+        )
 
     @staticmethod
     def _check(response):
