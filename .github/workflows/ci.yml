@@ -125,7 +125,7 @@ jobs:
           DUMMYPAY_RECIPIENT_EMAIL: ${{ secrets.DUMMYPAY_RECIPIENT_EMAIL }}
           DUMMYPAY_ANON_KEY: ${{ secrets.DUMMYPAY_ANON_KEY }}
         run: |
-          if [[ -z "$DUMMYPAY_EMAIL" || -z "$DUMMYPAY_PASSWORD" || -z "$DUMMYPAY_RECIPIENT_EMAIL" ||-z "$DUMMYPAY_ANON_KEY" ]]; then
+          if [[ -z "$DUMMYPAY_EMAIL" || -z "$DUMMYPAY_PASSWORD" || -z "$DUMMYPAY_RECIPIENT_EMAIL" || -z "$DUMMYPAY_ANON_KEY" ]]; then
             echo "::error::Configure DUMMYPAY_EMAIL, DUMMYPAY_PASSWORD, and DUMMYPAY_RECIPIENT_EMAIL, and DUMMYPAY_ANON_KEY as secrets in the test environment."
             exit 1
           fi
