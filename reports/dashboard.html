@@ -374,6 +374,14 @@ section {
     background: #94a3b8;
 }
 
+.purple-bg {
+    background: var(--purple);
+}
+
+.orange-bg {
+    background: #f59e0b;
+}
+
 /* BAR CHART */
 
 .bar-chart {
@@ -533,6 +541,16 @@ tbody tr:hover {
 .status-badge.skipped {
     background: #eef1f5;
     color: #64748b;
+}
+
+.status-badge.xfailed {
+    background: #f0edff;
+    color: #6d52c5;
+}
+
+.status-badge.xpassed {
+    background: #fff7e6;
+    color: #a16207;
 }
 
 .priority-badge {
@@ -856,6 +874,18 @@ footer {
                                 Skipped
                                 <strong id="legend-skipped">0</strong>
                             </div>
+
+                            <div>
+                                <span class="legend-dot purple-bg"></span>
+                                XFailed
+                                <strong id="legend-xfailed">0</strong>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot orange-bg"></span>
+                                XPassed
+                                <strong id="legend-xpassed">0</strong>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -933,6 +963,8 @@ footer {
                         <option value="all">All statuses</option>
                         <option value="passed">Passed</option>
                         <option value="failed">Failed</option>
+                        <option value="xfailed">XFailed</option>
+                        <option value="xpassed">XPassed</option>
                         <option value="skipped">Skipped</option>
                     </select>
                 </div>
@@ -945,7 +977,9 @@ footer {
                                 <th>MODULE</th>
                                 <th>STATUS</th>
                                 <th>PRIORITY</th>
+                                <th>SEVERITY</th>
                                 <th>TYPE</th>
+                                <th>BUG ISSUE</th>
                                 <th>DURATION</th>
                             </tr>
                         </thead>
@@ -969,6 +1003,7 @@ footer {
                 <div>
                     <h2>Failure Analysis</h2>
                     <p>Detailed information about failed tests</p>
+                    <p id="automation-status"></p>
                 </div>
             </div>
 
@@ -989,506 +1024,109 @@ footer {
 <script id="report-data" type="application/json">
 {
   "project": "DummyPay",
-  "started_at": "2026-11-26T09:47:26.787634+02:00",
-  "finished_at": "2026-11-26T09:49:41.811336+02:00",
-  "duration": 134.849,
+  "started_at": "2026-11-29T21:17:[REDACTED_NUMBER]+02:00",
+  "finished_at": "2026-11-29T21:17:[REDACTED_NUMBER]+02:00",
+  "duration": 0.096,
   "environment": {
     "python": "3.15.0",
-    "platform": "Windows-11-10.0.26300-SP0",
+    "platform": "Windows-[REDACTED_NUMBER]-SP0",
     "pytest": "9.2.0"
   },
   "summary": {
-    "total": 24,
-    "passed": 24,
+    "total": 5,
+    "passed": 5,
     "failed": 0,
+    "xfailed": 0,
+    "xpassed": 0,
     "skipped": 0,
     "pass_rate": 100.0,
     "exit_status": 0
   },
   "tests": [
     {
-      "test_id": "tests/test_dashboard.py::test_db_001_send_money_button_redirects",
-      "test_name": "test_db_001_send_money_button_redirects",
-      "file": "tests/test_dashboard.py",
-      "module": "test_dashboard",
+      "test_id": "tests/test_github_issue_automation.py::test_api_unavailable_still_writes_sanitized_dashboard",
+      "test_key": "9c6fb5af687368fcabc0346be92313fd09958374baf9a820f57edeb4cb1b7355",
+      "test_name": "test_api_unavailable_still_writes_sanitized_dashboard",
+      "file": "tests/test_github_issue_automation.py",
+      "module": "test_github_issue_automation",
       "status": "passed",
-      "duration": 6.84,
-      "markers": [
-        "high",
-        "positive",
-        "smoke"
-      ],
-      "test_type": [
-        "smoke"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "high",
-      "error": null
+      "duration": 0.069,
+      "markers": [],
+      "test_type": [],
+      "category": [],
+      "priority": "unassigned",
+      "severity": "unassigned",
+      "error": null,
+      "xfail_reason": null,
+      "description": ""
     },
     {
-      "test_id": "tests/test_dashboard.py::test_db_002_view_all_redirects_to_transaction_history",
-      "test_name": "test_db_002_view_all_redirects_to_transaction_history",
-      "file": "tests/test_dashboard.py",
-      "module": "test_dashboard",
+      "test_id": "tests/test_github_issue_automation.py::test_missing_issue_permission_is_reported_after_dashboard_is_saved",
+      "test_key": "25b22e785604978c275140f2dd373135e3423739821d5e6fafb70467e036d943",
+      "test_name": "test_missing_issue_permission_is_reported_after_dashboard_is_saved",
+      "file": "tests/test_github_issue_automation.py",
+      "module": "test_github_issue_automation",
       "status": "passed",
-      "duration": 1.885,
-      "markers": [
-        "high",
-        "positive",
-        "smoke"
-      ],
-      "test_type": [
-        "smoke"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "high",
-      "error": null
+      "duration": 0.015,
+      "markers": [],
+      "test_type": [],
+      "category": [],
+      "priority": "unassigned",
+      "severity": "unassigned",
+      "error": null,
+      "xfail_reason": null,
+      "description": ""
     },
     {
-      "test_id": "tests/test_dashboard.py::test_db_003_view_all_notifications_navigates",
-      "test_name": "test_db_003_view_all_notifications_navigates",
-      "file": "tests/test_dashboard.py",
-      "module": "test_dashboard",
+      "test_id": "tests/test_github_issue_automation.py::test_report_pull_request_permission_failure_is_nonzero",
+      "test_key": "d140819da4630a5211b0c8b859f7586c9d4daf8d6591fdb99a377e647cb27f7d",
+      "test_name": "test_report_pull_request_permission_failure_is_nonzero",
+      "file": "tests/test_github_issue_automation.py",
+      "module": "test_github_issue_automation",
       "status": "passed",
-      "duration": 4.066,
-      "markers": [
-        "medium",
-        "positive",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "medium",
-      "error": null
+      "duration": 0.009,
+      "markers": [],
+      "test_type": [],
+      "category": [],
+      "priority": "unassigned",
+      "severity": "unassigned",
+      "error": null,
+      "xfail_reason": null,
+      "description": ""
     },
     {
-      "test_id": "tests/test_login.py::test_lg_001_login_with_valid_credentials",
-      "test_name": "test_lg_001_login_with_valid_credentials",
-      "file": "tests/test_login.py",
-      "module": "test_login",
-      "status": "passed",
-      "duration": 5.264,
-      "markers": [
-        "high",
-        "positive",
-        "smoke"
-      ],
-      "test_type": [
-        "smoke"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_login.py::test_lg_002_login_with_wrong_password_shows_error",
-      "test_name": "test_lg_002_login_with_wrong_password_shows_error",
-      "file": "tests/test_login.py",
-      "module": "test_login",
-      "status": "passed",
-      "duration": 6.16,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_payment_cards.py::test_pc_001_add_payment_card_successfully",
-      "test_name": "test_pc_001_add_payment_card_successfully",
-      "file": "tests/test_payment_cards.py",
-      "module": "test_payment_cards",
-      "status": "passed",
-      "duration": 18.947,
-      "markers": [
-        "high",
-        "positive",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_payment_cards.py::test_pc_002_rejects_card_with_invalid_number",
-      "test_name": "test_pc_002_rejects_card_with_invalid_number",
-      "file": "tests/test_payment_cards.py",
-      "module": "test_payment_cards",
-      "status": "passed",
-      "duration": 5.719,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_payment_cards.py::test_pc_003_remove_payment_card",
-      "test_name": "test_pc_003_remove_payment_card",
-      "file": "tests/test_payment_cards.py",
-      "module": "test_payment_cards",
-      "status": "passed",
-      "duration": 17.164,
-      "markers": [
-        "high",
-        "positive",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_sendMoney.py::test_review_summary_parses_conversion_details[same-currency-no-conversion]",
-      "test_name": "test_review_summary_parses_conversion_details[same-currency-no-conversion]",
-      "file": "tests/test_sendMoney.py",
-      "module": "test_sendMoney",
+      "test_id": "tests/test_github_issue_automation.py::test_existing_report_pr_is_reused",
+      "test_key": "8a681053d4506a1c33d2711e55a08cd2117fcb08a1629300a8ace46fb450de67",
+      "test_name": "test_existing_report_pr_is_reused",
+      "file": "tests/test_github_issue_automation.py",
+      "module": "test_github_issue_automation",
       "status": "passed",
       "duration": 0.001,
       "markers": [],
       "test_type": [],
       "category": [],
       "priority": "unassigned",
-      "error": null
+      "severity": "unassigned",
+      "error": null,
+      "xfail_reason": null,
+      "description": ""
     },
     {
-      "test_id": "tests/test_sendMoney.py::test_review_summary_parses_conversion_details[cross-currency-conversion]",
-      "test_name": "test_review_summary_parses_conversion_details[cross-currency-conversion]",
-      "file": "tests/test_sendMoney.py",
-      "module": "test_sendMoney",
+      "test_id": "tests/test_github_issue_automation.py::test_workflow_keeps_failed_pytest_red_and_scopes_write_permissions",
+      "test_key": "70fe461925819dd41d77bc0a306549d4e616d995027605b94b43aabf58cdab62",
+      "test_name": "test_workflow_keeps_failed_pytest_red_and_scopes_write_permissions",
+      "file": "tests/test_github_issue_automation.py",
+      "module": "test_github_issue_automation",
       "status": "passed",
       "duration": 0.002,
       "markers": [],
       "test_type": [],
       "category": [],
       "priority": "unassigned",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_sendMoney.py::test_sm_001_unregistered_email_shows_error",
-      "test_name": "test_sm_001_unregistered_email_shows_error",
-      "file": "tests/test_sendMoney.py",
-      "module": "test_sendMoney",
-      "status": "passed",
-      "duration": 3.897,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_sendMoney.py::test_sm_002_registered_user_transfer_completes",
-      "test_name": "test_sm_002_registered_user_transfer_completes",
-      "file": "tests/test_sendMoney.py",
-      "module": "test_sendMoney",
-      "status": "passed",
-      "duration": 10.559,
-      "markers": [
-        "high",
-        "positive",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_sendMoney.py::test_sm_003_cannot_send_money_to_self",
-      "test_name": "test_sm_003_cannot_send_money_to_self",
-      "file": "tests/test_sendMoney.py",
-      "module": "test_sendMoney",
-      "status": "passed",
-      "duration": 4.289,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_sendMoney.py::test_sm_004_invalid_amount_shows_error_and_blocks_transfer[i-send-zero]",
-      "test_name": "test_sm_004_invalid_amount_shows_error_and_blocks_transfer[i-send-zero]",
-      "file": "tests/test_sendMoney.py",
-      "module": "test_sendMoney",
-      "status": "passed",
-      "duration": 5.17,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_sendMoney.py::test_sm_004_invalid_amount_shows_error_and_blocks_transfer[i-send-over-balance]",
-      "test_name": "test_sm_004_invalid_amount_shows_error_and_blocks_transfer[i-send-over-balance]",
-      "file": "tests/test_sendMoney.py",
-      "module": "test_sendMoney",
-      "status": "passed",
-      "duration": 4.8,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_sendMoney.py::test_sm_004_invalid_amount_shows_error_and_blocks_transfer[recipient-gets-zero]",
-      "test_name": "test_sm_004_invalid_amount_shows_error_and_blocks_transfer[recipient-gets-zero]",
-      "file": "tests/test_sendMoney.py",
-      "module": "test_sendMoney",
-      "status": "passed",
-      "duration": 4.497,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_sendMoney.py::test_sm_004_invalid_amount_shows_error_and_blocks_transfer[recipient-gets-over-balance]",
-      "test_name": "test_sm_004_invalid_amount_shows_error_and_blocks_transfer[recipient-gets-over-balance]",
-      "file": "tests/test_sendMoney.py",
-      "module": "test_sendMoney",
-      "status": "passed",
-      "duration": 5.848,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_sendmoney_api.py::test_sendmoney_via_api_debits_wallet_and_records_transaction",
-      "test_name": "test_sendmoney_via_api_debits_wallet_and_records_transaction",
-      "file": "tests/test_sendmoney_api.py",
-      "module": "test_sendmoney_api",
-      "status": "passed",
-      "duration": 3.789,
-      "markers": [
-        "api"
-      ],
-      "test_type": [
-        "api"
-      ],
-      "category": [],
-      "priority": "unassigned",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_wallets.py::test_wl_001_conversion_preview_equals_amount_times_rate",
-      "test_name": "test_wl_001_conversion_preview_equals_amount_times_rate",
-      "file": "tests/test_wallets.py",
-      "module": "test_wallets",
-      "status": "passed",
-      "duration": 5.303,
-      "markers": [
-        "high",
-        "positive",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_wallets.py::test_wl_002_total_balance_equals_sum_of_wallets",
-      "test_name": "test_wl_002_total_balance_equals_sum_of_wallets",
-      "file": "tests/test_wallets.py",
-      "module": "test_wallets",
-      "status": "passed",
-      "duration": 3.774,
-      "markers": [
-        "high",
-        "positive",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_wallets.py::test_wl_003_swap_reverses_currencies",
-      "test_name": "test_wl_003_swap_reverses_currencies",
-      "file": "tests/test_wallets.py",
-      "module": "test_wallets",
-      "status": "passed",
-      "duration": 4.575,
-      "markers": [
-        "medium",
-        "positive",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "positive"
-      ],
-      "priority": "medium",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_wallets.py::test_wl_004_negative_amount_shows_error",
-      "test_name": "test_wl_004_negative_amount_shows_error",
-      "file": "tests/test_wallets.py",
-      "module": "test_wallets",
-      "status": "passed",
-      "duration": 3.99,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_wallets.py::test_wl_005_letters_in_amount_show_error",
-      "test_name": "test_wl_005_letters_in_amount_show_error",
-      "file": "tests/test_wallets.py",
-      "module": "test_wallets",
-      "status": "passed",
-      "duration": 4.031,
-      "markers": [
-        "high",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "high",
-      "error": null
-    },
-    {
-      "test_id": "tests/test_wallets.py::test_wl_006_zero_amount_shows_error",
-      "test_name": "test_wl_006_zero_amount_shows_error",
-      "file": "tests/test_wallets.py",
-      "module": "test_wallets",
-      "status": "passed",
-      "duration": 4.279,
-      "markers": [
-        "medium",
-        "negative",
-        "regression"
-      ],
-      "test_type": [
-        "regression"
-      ],
-      "category": [
-        "negative"
-      ],
-      "priority": "medium",
-      "error": null
+      "severity": "unassigned",
+      "error": null,
+      "xfail_reason": null,
+      "description": ""
     }
   ]
 }
@@ -1518,6 +1156,22 @@ function escapeHTML(value) {
         '"': "&quot;",
         "'": "&#039;"
     })[char]);
+}
+
+function safeIssueUrl(value) {
+    try {
+        const url = new URL(value);
+        if (
+            url.protocol !== "https:" ||
+            url.hostname !== "github.com" ||
+            !/^\/[^/]+\/[^/]+\/issues\/\d+$/.test(url.pathname)
+        ) {
+            return "";
+        }
+        return url.href;
+    } catch {
+        return "";
+    }
 }
 
 
@@ -1554,15 +1208,20 @@ function renderSummary() {
     setText("legend-passed", summary.passed ?? 0);
     setText("legend-failed", summary.failed ?? 0);
     setText("legend-skipped", summary.skipped ?? 0);
+    setText("legend-xfailed", summary.xfailed ?? 0);
+    setText("legend-xpassed", summary.xpassed ?? 0);
 
     const failed = summary.failed ?? 0;
+    const xpassed = summary.xpassed ?? 0;
+    const hasFailures =
+        failed > 0 || xpassed > 0 || (summary.exit_status ?? 0) !== 0;
 
     setText(
         "run-status-text",
-        failed > 0 ? "Completed with failures" : "Completed"
+        hasFailures ? "Completed with failures" : "Completed"
     );
 
-    if (failed > 0) {
+    if (hasFailures) {
         document.querySelector(".run-status").classList.add("has-failures");
     }
 }
@@ -1573,7 +1232,9 @@ function renderDonutChart() {
     const passed = summary.passed ?? 0;
     const failed = summary.failed ?? 0;
     const skipped = summary.skipped ?? 0;
-    const total = passed + failed + skipped;
+    const xfailed = summary.xfailed ?? 0;
+    const xpassed = summary.xpassed ?? 0;
+    const total = passed + failed + skipped + xfailed + xpassed;
 
     const radius = 42;
     const circumference = 2 * Math.PI * radius;
@@ -1581,7 +1242,9 @@ function renderDonutChart() {
     const segments = [
         { value: passed, color: "#16a779" },
         { value: failed, color: "#ef5350" },
-        { value: skipped, color: "#94a3b8" }
+        { value: skipped, color: "#94a3b8" },
+        { value: xfailed, color: "#8064d8" },
+        { value: xpassed, color: "#f59e0b" }
     ];
 
     let offset = 0;
@@ -1730,6 +1393,7 @@ function renderTestTable() {
         filtered.map(test => {
 
             const markers = (test.test_type || []).join(", ") || "-";
+            const issueUrl = safeIssueUrl(test.issue_url);
 
             return `
                 <tr>
@@ -1751,7 +1415,17 @@ function renderTestTable() {
                         </span>
                     </td>
 
+                    <td>
+                        ${escapeHTML(test.severity || (["failed", "xfailed", "xpassed"].includes(test.status) ? "medium" : "-"))}
+                    </td>
+
                     <td>${escapeHTML(markers)}</td>
+
+                    <td>
+                        ${issueUrl
+                            ? `<a href="${escapeHTML(issueUrl)}" target="_blank" rel="noopener noreferrer">Issue #${escapeHTML(test.issue_number || "")}</a>`
+                            : "-"}
+                    </td>
 
                     <td>${formatDuration(test.duration || 0)}</td>
                 </tr>
@@ -1763,16 +1437,32 @@ function renderTestTable() {
 
 function renderFailures() {
 
-    const failures = tests.filter(test => test.status === "failed");
+    const failures = tests.filter(
+        test =>
+            test.status === "failed" ||
+            test.status === "xfailed" ||
+            test.status === "xpassed" ||
+            test.issue_url
+    );
 
     const container = document.getElementById("failure-container");
 
     if (!failures.length) {
+        if ((summary.exit_status ?? 0) !== 0) {
+            container.innerHTML = `
+                <div class="failure-card">
+                    <h3>Pytest session failed</h3>
+                    <p>Pytest exited with status ${escapeHTML(summary.exit_status)} before it could report an individual failing test.</p>
+                </div>
+            `;
+            return;
+        }
+
         container.innerHTML = `
             <div class="success-panel">
                 <span>✓</span>
                 <div>
-                    <strong>No test failures detected</strong>
+                    <strong>No test failures or linked bug issues</strong>
                     <p>All collected tests passed successfully.</p>
                 </div>
             </div>
@@ -1786,9 +1476,24 @@ function renderFailures() {
 
             <p>${escapeHTML(test.file)}</p>
 
-            <pre>${escapeHTML(test.error || "No error details available.")}</pre>
+            <p>Status: ${escapeHTML(test.status)} · Priority: ${escapeHTML(test.priority || "unassigned")} · Severity: ${escapeHTML(test.severity || "medium")}</p>
+
+            ${safeIssueUrl(test.issue_url)
+                ? `<p><a href="${escapeHTML(safeIssueUrl(test.issue_url))}" target="_blank" rel="noopener noreferrer">View GitHub issue #${escapeHTML(test.issue_number || "")}</a></p>`
+                : ""}
+
+            <pre>${escapeHTML(test.error || test.xfail_reason || "No error details available.")}</pre>
         </div>
     `).join("");
+}
+
+function renderAutomationStatus() {
+    const automation = report.automation || {};
+    const issueStatus = automation.issue_sync || "not_needed";
+    const message = automation.issue_sync_error
+        ? `Issue reporting failed (${automation.issue_sync_error}).`
+        : `Issue reporting: ${issueStatus}.`;
+    setText("automation-status", message);
 }
 
 
@@ -1805,6 +1510,7 @@ renderModuleChart();
 renderEnvironment();
 renderTestTable();
 renderFailures();
+renderAutomationStatus();
 
 </script>
 

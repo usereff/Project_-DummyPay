@@ -365,6 +365,14 @@ section {
     background: #94a3b8;
 }
 
+.purple-bg {
+    background: var(--purple);
+}
+
+.orange-bg {
+    background: #f59e0b;
+}
+
 /* BAR CHART */
 
 .bar-chart {
@@ -524,6 +532,16 @@ tbody tr:hover {
 .status-badge.skipped {
     background: #eef1f5;
     color: #64748b;
+}
+
+.status-badge.xfailed {
+    background: #f0edff;
+    color: #6d52c5;
+}
+
+.status-badge.xpassed {
+    background: #fff7e6;
+    color: #a16207;
 }
 
 .priority-badge {
