@@ -86,8 +86,25 @@ class BackendBase:
         )
         return self._check(response)
 
+    def invoke(self, function: str, **body):
+        """Invoke an authenticated Supabase Edge Function."""
+        response = self.http.post(
+            f"{self.base_url}/functions/v1/{function}",
+            json=body,
+            timeout=REQUEST_TIMEOUT,
+        )
+        return self._check(response)
+
     def select(self, table: str, **query):
         response = self.http.get(
+            f"{self.base_url}/rest/v1/{table}",
+            params=query,
+            timeout=REQUEST_TIMEOUT,
+        )
+        return self._check(response)
+
+    def delete(self, table: str, **query):
+        response = self.http.delete(
             f"{self.base_url}/rest/v1/{table}",
             params=query,
             timeout=REQUEST_TIMEOUT,
