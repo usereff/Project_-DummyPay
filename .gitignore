@@ -3,3 +3,4 @@ auth.json
 .auth/
 __pycache__/
 .pytest_cache/
+*.html
