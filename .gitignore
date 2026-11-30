@@ -4,3 +4,4 @@ auth.json
 __pycache__/
 .pytest_cache/
 *.html
+TEST_results.json

@@ -1,48 +1,20 @@
 {
     "project": "DummyPay",
-    "started_at": "2026-11-26T11:57:25.845653+02:00",
-    "finished_at": "2026-11-26T11:57:39.786044+02:00",
-    "duration": 13.911,
-    "started_at": "2026-11-26T11:34:40.783935+02:00",
-    "finished_at": "2026-11-26T11:35:51.414489+02:00",
-    "duration": 70.36,
-    "started_at": "2026-11-26T11:23:40.784140+02:00",
-    "finished_at": "2026-11-26T11:24:42.788868+02:00",
-    "duration": 61.775,
+    "started_at": "2026-11-30T10:10:33.739882+02:00",
+    "finished_at": "2026-11-30T10:10:34.145634+02:00",
+    "duration": 0,
     "environment": {
         "python": "3.15.0",
         "platform": "Windows-11-10.0.26300-SP0",
         "pytest": "9.2.0"
     },
     "summary": {
-        "total": 1,
-        "passed": 1,
+        "total": 0,
+        "passed": 0,
         "failed": 0,
         "skipped": 0,
-        "pass_rate": 100.0,
+        "pass_rate": 0,
         "exit_status": 0
     },
-    "tests": [
-        {
-            "test_id": "tests/test_transaction_history.py::test_th_009_transaction_row_opens_and_closes_details",
-            "test_name": "test_th_009_transaction_row_opens_and_closes_details",
-            "file": "tests/test_transaction_history.py",
-            "module": "test_transaction_history",
-            "status": "passed",
-            "duration": 13.911,
-            "markers": [
-                "high",
-                "positive",
-                "regression"
-            ],
-            "test_type": [
-                "regression"
-            ],
-            "category": [
-                "positive"
-            ],
-            "priority": "high",
-            "error": null
-        }
-    ]
+    "tests": []
 }
