@@ -1,5 +1,10 @@
 # Project_-DummyPay
 
+## Test plans
+
+- [STP — תוכנית בדיקות מערכת](docs/test-plans/STP.md)
+- [STD — תיאור בדיקות מערכת](docs/test-plans/STD.md) (כולל את כל שבע הלשוניות שבגיליון המקור)
+
 ## CI
 
 GitHub Actions runs the full pytest suite on pushes and manual dispatches. Create a GitHub environment named `myEnv` and add `DUMMYPAY_EMAIL`, `DUMMYPAY_PASSWORD`, and `DUMMYPAY_RECIPIENT_EMAIL` as secrets for that environment before enabling the workflow. Pull requests run only the focused tests that do not require credentials; fork PRs are never given environment secrets or write permissions.
