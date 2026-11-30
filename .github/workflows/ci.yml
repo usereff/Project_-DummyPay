@@ -233,8 +233,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          DUMMYPAY_TEST_REPORT_PATH: ${{ runner.temp }}/pytest-report/reports/test_results.json
-          DUMMYPAY_DASHBOARD_PATH: ${{ runner.temp }}/pytest-report/reports/dashboard.html
+          DUMMYPAY_TEST_REPORT_PATH: ${{ runner.temp }}/pytest-report/test_results.json
+          DUMMYPAY_DASHBOARD_PATH: ${{ runner.temp }}/pytest-report/dashboard.html
         run: python -m utilities.reporting.github_issue_automation sync-issues
 
       - name: Prepare report branch
@@ -257,8 +257,8 @@ jobs:
             git checkout -b "$REPORT_BRANCH" "origin/$BASE_BRANCH"
           fi
           mkdir -p reports
-          cp "$RUNNER_TEMP/pytest-report/reports/test_results.json" reports/test_results.json
-          cp "$RUNNER_TEMP/pytest-report/reports/dashboard.html" reports/dashboard.html
+          cp "$RUNNER_TEMP/pytest-report/test_results.json" reports/test_results.json
+          cp "$RUNNER_TEMP/pytest-report/dashboard.html" reports/dashboard.html
           git add reports/test_results.json reports/dashboard.html
           if git diff --cached --quiet; then
             echo "report_changed=false" >> "$GITHUB_OUTPUT"
@@ -280,8 +280,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_BRANCH: automation/test-failure-reports
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
-          DUMMYPAY_TEST_REPORT_PATH: ${{ runner.temp }}/pytest-report/reports/test_results.json
-          DUMMYPAY_DASHBOARD_PATH: ${{ runner.temp }}/pytest-report/reports/dashboard.html
+          DUMMYPAY_TEST_REPORT_PATH: ${{ runner.temp }}/pytest-report/test_results.json
+          DUMMYPAY_DASHBOARD_PATH: ${{ runner.temp }}/pytest-report/dashboard.html
         run: python -m utilities.reporting.github_issue_automation create-pr
 
       - name: Report automation failures separately

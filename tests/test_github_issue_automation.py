@@ -431,3 +431,24 @@ def test_workflow_keeps_failed_pytest_red_and_scopes_write_permissions():
     ).read_text(encoding="utf-8")
     assert "<th>SEVERITY</th>" in dashboard_template
     assert 'test.severity || "medium"' in dashboard_template
+
+
+def test_workflow_uses_downloaded_artifact_root_paths():
+    workflow = Path(".github/workflows/ci.yml").read_text(encoding="utf-8")
+
+    assert workflow.count(
+        "DUMMYPAY_TEST_REPORT_PATH: "
+        "${{ runner.temp }}/pytest-report/test_results.json"
+    ) == 2
+    assert workflow.count(
+        "DUMMYPAY_DASHBOARD_PATH: "
+        "${{ runner.temp }}/pytest-report/dashboard.html"
+    ) == 2
+    assert (
+        'cp "$RUNNER_TEMP/pytest-report/test_results.json" '
+        "reports/test_results.json"
+    ) in workflow
+    assert (
+        'cp "$RUNNER_TEMP/pytest-report/dashboard.html" '
+        "reports/dashboard.html"
+    ) in workflow
