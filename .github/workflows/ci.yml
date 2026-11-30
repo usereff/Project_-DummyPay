@@ -292,7 +292,7 @@ jobs:
             xfail_apply_failed=true
             echo "::warning::One or more XFAIL annotations could not be prepared."
           fi
-          git add reports/test_results.json reports/dashboard.html
+          git add -f reports/test_results.json reports/dashboard.html
           if [[ -n "$(find reports/failure_screenshots -type f -name '*.png' -print -quit)" ]]; then
             git add -f reports/failure_screenshots
           fi
@@ -342,7 +342,7 @@ jobs:
         shell: bash
         run: |
           gh auth setup-git
-          git add reports/test_results.json reports/dashboard.html
+          git add -f reports/test_results.json reports/dashboard.html
           if git diff --cached --quiet; then
             echo "report_changed=false" >> "$GITHUB_OUTPUT"
           else
