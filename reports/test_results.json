@@ -1,24 +1,597 @@
 {
     "project": "DummyPay",
-    "started_at": "2026-11-29T21:37:[REDACTED_NUMBER]+02:00",
-    "finished_at": "2026-11-29T21:37:[REDACTED_NUMBER]+02:00",
-    "duration": 0.154,
+    "started_at": "2026-11-30T21:28:[REDACTED_NUMBER]+00:00",
+    "finished_at": "2026-11-30T21:31:[REDACTED_NUMBER]+00:00",
+    "duration": 151.722,
     "environment": {
-        "python": "3.15.0",
-        "platform": "Windows-[REDACTED_NUMBER]-SP0",
+        "python": "3.12.16",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
         "pytest": "9.2.0"
     },
     "summary": {
-        "total": 13,
-        "passed": 13,
-        "failed": 0,
-        "xfailed": 0,
+        "total": 86,
+        "passed": 84,
+        "failed": 1,
+        "xfailed": 1,
         "xpassed": 0,
         "skipped": 0,
-        "pass_rate": 0,
-        "exit_status": 0
+        "pass_rate": 97.67,
+        "exit_status": 1
     },
     "tests": [
+        {
+            "test_id": "tests/test_backend_base.py::test_sign_in_reuses_cached_token_across_clients",
+            "test_key": "d414c616d97a958ba0262368c9280904ecd15f42425ef89743f028a54660c765",
+            "test_name": "test_sign_in_reuses_cached_token_across_clients",
+            "file": "tests/test_backend_base.py",
+            "module": "test_backend_base",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_backend_base.py::test_sign_in_fetches_new_token_after_cache_expiration",
+            "test_key": "84a8d9fd238aa9145f73211fc0d45bf6cb24dda85dd4e1dd9f1129ae8f4647c0",
+            "test_name": "test_sign_in_fetches_new_token_after_cache_expiration",
+            "file": "tests/test_backend_base.py",
+            "module": "test_backend_base",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_001_page_loads_with_title_notice_and_add_button",
+            "test_key": "4f3d03b2c2702c1c7a2adaaa96edcb49e6105993d88dc68937cd6b95c0f34ed3",
+            "test_name": "test_ba_001_page_loads_with_title_notice_and_add_button",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 7.174,
+            "markers": [
+                "high",
+                "positive",
+                "smoke"
+            ],
+            "test_type": [
+                "smoke"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-001: Verify that the Bank Accounts page loads with its title, notice and Add button.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_002_add_dialog_shows_fields_and_cancel_closes_it",
+            "test_key": "71605297a49c1453c60bf313816d14dac58da67fdb8644beb086e697e8ba00f6",
+            "test_name": "test_ba_002_add_dialog_shows_fields_and_cancel_closes_it",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 2.194,
+            "markers": [
+                "medium",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-002: Verify that the Add dialog shows all fields and Cancel closes it.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_003_add_valid_account_appears_in_list",
+            "test_key": "bda7a3b5860e7656ed78a961f091a083fe77eb0951188019d2622d75a273206f",
+            "test_name": "test_ba_003_add_valid_account_appears_in_list",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 5.699,
+            "markers": [
+                "high",
+                "positive",
+                "smoke"
+            ],
+            "test_type": [
+                "smoke"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-003: Verify that a valid bank account is added and appears in the list.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_004_account_number_is_masked_in_list",
+            "test_key": "b4853406eb6d3fdfc173141ee2ed05b8e3f56c8839400f8e22b3bea75c4b9834",
+            "test_name": "test_ba_004_account_number_is_masked_in_list",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 5.955,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-004: Verify that the full account number is not displayed, only a masked one.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_005_boundary_account_number_lengths_are_accepted[parameters]",
+            "test_key": "8da6de08345b69fc037ee7f1aec1741b3bae48706090e0ea41e50aa542cd8333",
+            "test_name": "test_ba_005_boundary_account_number_lengths_are_accepted[parameters]",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 6.817,
+            "markers": [
+                "medium",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-005: Verify that account numbers of 4 and 20 digits are accepted.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_005_boundary_account_number_lengths_are_accepted[parameters]",
+            "test_key": "1d6838ec91a40146903e856921c8b2fa5a24ebac5fcd423200d87c6767f00eb9",
+            "test_name": "test_ba_005_boundary_account_number_lengths_are_accepted[parameters]",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 5.014,
+            "markers": [
+                "medium",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-005: Verify that account numbers of 4 and 20 digits are accepted.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_006_remove_account_deletes_it_permanently",
+            "test_key": "582a601436d912135cbd6b47a416cc5b3e5c1960d2f64d737e899814667e662c",
+            "test_name": "test_ba_006_remove_account_deletes_it_permanently",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 6.685,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-006: Verify that removing an account deletes it, also after a page reload.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_007_empty_form_is_rejected",
+            "test_key": "0ee54d3bec7032efd9c6ec954cc48c65cab942aa3f857403e225a6b8ea60c31d",
+            "test_name": "test_ba_007_empty_form_is_rejected",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 2.517,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-007: Verify that submitting a completely empty form is rejected.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_008_missing_account_holder_name_is_rejected",
+            "test_key": "64b7d575f8007e5e34e69c6313a81b522d372979f8f7248d6858a336c8a54983",
+            "test_name": "test_ba_008_missing_account_holder_name_is_rejected",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 2.445,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-008: Verify that an account without an account holder name is rejected.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_009_account_number_too_short_is_rejected",
+            "test_key": "4ced1c59159e24a6bbd5471b0a3046ec8544d0e4c6fa5cccc8c2926593cc7673",
+            "test_name": "test_ba_009_account_number_too_short_is_rejected",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 2.478,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-009: Verify that an account number of 3 digits (below the minimum) is rejected.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_010_account_number_too_long_is_rejected",
+            "test_key": "588b887bf87bc9eb89867bf9c5b0513e1467c2477e120ee9fa72796a17247414",
+            "test_name": "test_ba_010_account_number_too_long_is_rejected",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 2.44,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-010: Verify that an account number of 21 digits (above the maximum) is rejected.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_011_letters_in_account_number_are_rejected",
+            "test_key": "a47cd7b8a2ca9158760bc6463330b137c8f87d397856f6e73c2be1406a68e8f2",
+            "test_name": "test_ba_011_letters_in_account_number_are_rejected",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 2.467,
+            "markers": [
+                "medium",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-011: Verify that letters in the account number are rejected.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_012_missing_country_and_currency_is_rejected",
+            "test_key": "1b8ae2f6abd475b6a20b4552254dabdd0621d7b02cd123d1d7adffbd1cb27ceb",
+            "test_name": "test_ba_012_missing_country_and_currency_is_rejected",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 2.361,
+            "markers": [
+                "medium",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-012: Verify that an account without a country and currency is rejected.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_bank_accounts.py::test_ba_013_digits_in_account_holder_name_are_rejected",
+            "test_key": "29281442b1c659f9f7be31c02704edca7c9287a68f6898c4a953996f285b1c57",
+            "test_name": "test_ba_013_digits_in_account_holder_name_are_rejected",
+            "file": "tests/test_bank_accounts.py",
+            "module": "test_bank_accounts",
+            "status": "passed",
+            "duration": 2.892,
+            "markers": [
+                "medium",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "BA-013: Verify that digits in the account holder name are rejected.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_dashboard.py::test_db_001_send_money_button_redirects",
+            "test_key": "13ee803848e15d6f7fa1d19dbfd46b877d93bf3c8208b9c8f0fe4569b3d39647",
+            "test_name": "test_db_001_send_money_button_redirects",
+            "file": "tests/test_dashboard.py",
+            "module": "test_dashboard",
+            "status": "passed",
+            "duration": 1.062,
+            "markers": [
+                "high",
+                "positive",
+                "smoke"
+            ],
+            "test_type": [
+                "smoke"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "DB-001: Verify that the Send Money button redirects to the Send Money page.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_dashboard.py::test_db_002_view_all_redirects_to_transaction_history",
+            "test_key": "e764611e335880903913e1dd11d258f7f03d7090a8d49f350d871a4306191fd3",
+            "test_name": "test_db_002_view_all_redirects_to_transaction_history",
+            "file": "tests/test_dashboard.py",
+            "module": "test_dashboard",
+            "status": "passed",
+            "duration": 1.127,
+            "markers": [
+                "high",
+                "positive",
+                "smoke"
+            ],
+            "test_type": [
+                "smoke"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "DB-002: Verify View All button redirects to Transaction History.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_dashboard.py::test_db_003_view_all_notifications_navigates",
+            "test_key": "0f2606cd31b667e9e8b3be21c1bdfd46134835d5fe5f20067e1a4e54e2c25bf3",
+            "test_name": "test_db_003_view_all_notifications_navigates",
+            "file": "tests/test_dashboard.py",
+            "module": "test_dashboard",
+            "status": "passed",
+            "duration": 1.078,
+            "markers": [
+                "medium",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "DB-003: Verify that \"View all\" in Recent notifications navigates to the Notifications page.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
         {
             "test_id": "tests/test_github_issue_automation.py::test_failure_updates_open_manual_issue_without_duplicate",
             "test_key": "1543fbb1b218151ee8775b2cf3e927406542aede9f883bd37e5951ecc9d99324",
@@ -34,7 +607,13 @@
             "severity": "unassigned",
             "error": null,
             "xfail_reason": null,
-            "description": ""
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
         },
         {
             "test_id": "tests/test_github_issue_automation.py::test_closed_manual_issue_causes_new_recurring_issue",
@@ -51,29 +630,18 @@
             "severity": "unassigned",
             "error": null,
             "xfail_reason": null,
-            "description": ""
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
         },
         {
             "test_id": "tests/test_github_issue_automation.py::test_matching_open_issue_uses_automation_marker",
             "test_key": "88d063ca49890907f67f87aa62c19237966c934056736eb71553b9f068524af8",
             "test_name": "test_matching_open_issue_uses_automation_marker",
-            "file": "tests/test_github_issue_automation.py",
-            "module": "test_github_issue_automation",
-            "status": "passed",
-            "duration": 0.0,
-            "markers": [],
-            "test_type": [],
-            "category": [],
-            "priority": "unassigned",
-            "severity": "unassigned",
-            "error": null,
-            "xfail_reason": null,
-            "description": ""
-        },
-        {
-            "test_id": "tests/test_github_issue_automation.py::test_xfail_and_strict_xpass_keep_correct_report_state_and_severity",
-            "test_key": "98f5d3ca639568e5f7547311a93a7e1032cc69a8d33691c0a9b8ba25c9349a98",
-            "test_name": "test_xfail_and_strict_xpass_keep_correct_report_state_and_severity",
             "file": "tests/test_github_issue_automation.py",
             "module": "test_github_issue_automation",
             "status": "passed",
@@ -85,7 +653,404 @@
             "severity": "unassigned",
             "error": null,
             "xfail_reason": null,
-            "description": ""
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_only_diagnosed_call_assertions_are_xfail_candidates",
+            "test_key": "620e2883f59f5556b7cab078dc398286a8cf7e6c3ca374f3ee686b75f74f0b82",
+            "test_name": "test_only_diagnosed_call_assertions_are_xfail_candidates",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_diagnosed_failure_reuses_manual_issue_and_builds_issue_linked_xfail",
+            "test_key": "e8dfbc5033dbd3192ca1064bffdce0aaabf17fcb89415aa7c5a5fa2dcf2d3c15",
+            "test_name": "test_diagnosed_failure_reuses_manual_issue_and_builds_issue_linked_xfail",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.001,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_diagnosed_failure_creates_issue_before_xfail_reason",
+            "test_key": "5c919d3762b2f59e6a81bf1395420fea8c1726b56cf739483145941dc02ad4a4",
+            "test_name": "test_diagnosed_failure_creates_issue_before_xfail_reason",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.001,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_existing_xfail_marker_is_not_marked_for_another_xfail",
+            "test_key": "1baab8169e2d16a26a17f2aad7272daab916701c6600915edde2189e0a3d9e66",
+            "test_name": "test_existing_xfail_marker_is_not_marked_for_another_xfail",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_xfail_source_update_is_strict_issue_linked_and_idempotent",
+            "test_key": "ce25e9f21aeb9262ed4c798940b845f596a421dab685e3134bd3cfbf887d4920",
+            "test_name": "test_xfail_source_update_is_strict_issue_linked_and_idempotent",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_xfail_source_update_handles_class_methods_and_existing_marker",
+            "test_key": "83ee5256976d2cd7cef1e8aea1089d169b38fc3e115ce41174086c8f75522358",
+            "test_name": "test_xfail_source_update_handles_class_methods_and_existing_marker",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_xfail_persistence_requires_issue_url_and_eligible_diagnosis",
+            "test_key": "4567b493349f94999ff676f22bdbe9fe59047618d4749ccc989f88739557aa49",
+            "test_name": "test_xfail_persistence_requires_issue_url_and_eligible_diagnosis",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.002,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_xfail_persistence_modifies_test_once_after_issue_is_linked",
+            "test_key": "281f3e464ddff5e8e0665321303d0944154871da0d9c76db76fbb855b328f310",
+            "test_name": "test_xfail_persistence_modifies_test_once_after_issue_is_linked",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.001,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_failure_screenshot_is_sanitized_and_uses_test_id_and_timestamp",
+            "test_key": "9175279df1b1c970f28e1ff87e361bf31254e38001a456b92190958fd8aa0d14",
+            "test_name": "test_failure_screenshot_is_sanitized_and_uses_test_id_and_timestamp",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.001,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_failure_screenshot_is_not_taken_for_api_only_tests",
+            "test_key": "0efb6a71e3a7e0f6768a36ae44e61975bfbc4065d10dd47a236ed4e743589ef6",
+            "test_name": "test_failure_screenshot_is_not_taken_for_api_only_tests",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_unsafe_or_failed_screenshot_does_not_mask_test_failure",
+            "test_key": "91d7e9713f0ee68e03bfa3618fdbe9364c1ae3181b52d45c731e2afda162030f",
+            "test_name": "test_unsafe_or_failed_screenshot_does_not_mask_test_failure",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.001,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_failure_asset_upload_reuses_identical_png_and_builds_raw_url",
+            "test_key": "6bb27f1ee1e0eba9a253dc9b498f664d3bf45f6252af3fe59c4801e5ff298cf7",
+            "test_name": "test_failure_asset_upload_reuses_identical_png_and_builds_raw_url",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.001,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_screenshot_attachment_preserves_issue_body_and_prevents_duplicates",
+            "test_key": "cd47b2411d02038fdbd5661c6e4de0c6939557fc03cd0bcb5ed8987a71ce175e",
+            "test_name": "test_screenshot_attachment_preserves_issue_body_and_prevents_duplicates",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_screenshot_is_added_to_newly_created_issue",
+            "test_key": "646e2439c622e9011ab3c774434a73e7c6c7083615112107ea68c1106926adef",
+            "test_name": "test_screenshot_is_added_to_newly_created_issue",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.001,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_screenshot_attachment_failure_is_logged_without_stopping_reporting",
+            "test_key": "26af91c55ae08262db3f0be61bea8654b7a8922dba2350a914a115444e984d4d",
+            "test_name": "test_screenshot_attachment_failure_is_logged_without_stopping_reporting",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_github_api_reads_and_updates_issue_body",
+            "test_key": "b5612d332f5f80836cd204aeebb4ecec5629cca04bb6f5fa0047e96ad2bc5c64",
+            "test_name": "test_github_api_reads_and_updates_issue_body",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_xfail_and_strict_xpass_keep_correct_report_state_and_severity",
+            "test_key": "98f5d3ca639568e5f7547311a93a7e1032cc69a8d33691c0a9b8ba25c9349a98",
+            "test_name": "test_xfail_and_strict_xpass_keep_correct_report_state_and_severity",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
         },
         {
             "test_id": "tests/test_github_issue_automation.py::test_parameter_values_are_not_exported_in_test_ids",
@@ -102,7 +1067,59 @@
             "severity": "unassigned",
             "error": null,
             "xfail_reason": null,
-            "description": ""
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_parameterized_node_ids_have_distinct_issues_without_exposing_values",
+            "test_key": "6e92b6c898655158db5bced824bb22312e7dd9e1daaaed7192b3c37b12e96f93",
+            "test_name": "test_parameterized_node_ids_have_distinct_issues_without_exposing_values",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.001,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_collection_assigns_stable_private_keys_to_parameterized_nodes",
+            "test_key": "4deee2bffc62e376dde350559885cfe05e301e65ac4eb4ff6a0a21d698a583dc",
+            "test_name": "test_collection_assigns_stable_private_keys_to_parameterized_nodes",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
         },
         {
             "test_id": "tests/test_github_issue_automation.py::test_report_sanitization_covers_ids_tracebacks_and_personal_data",
@@ -119,63 +1136,18 @@
             "severity": "unassigned",
             "error": null,
             "xfail_reason": null,
-            "description": ""
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
         },
         {
-            "test_id": "tests/test_github_issue_automation.py::test_api_unavailable_still_writes_sanitized_dashboard",
-            "test_key": "9c6fb5af687368fcabc0346be92313fd09958374baf9a820f57edeb4cb1b7355",
-            "test_name": "test_api_unavailable_still_writes_sanitized_dashboard",
-            "file": "tests/test_github_issue_automation.py",
-            "module": "test_github_issue_automation",
-            "status": "passed",
-            "duration": 0.118,
-            "markers": [],
-            "test_type": [],
-            "category": [],
-            "priority": "unassigned",
-            "severity": "unassigned",
-            "error": null,
-            "xfail_reason": null,
-            "description": ""
-        },
-        {
-            "test_id": "tests/test_github_issue_automation.py::test_missing_issue_permission_is_reported_after_dashboard_is_saved",
-            "test_key": "25b22e785604978c275140f2dd373135e3423739821d5e6fafb70467e036d943",
-            "test_name": "test_missing_issue_permission_is_reported_after_dashboard_is_saved",
-            "file": "tests/test_github_issue_automation.py",
-            "module": "test_github_issue_automation",
-            "status": "passed",
-            "duration": 0.015,
-            "markers": [],
-            "test_type": [],
-            "category": [],
-            "priority": "unassigned",
-            "severity": "unassigned",
-            "error": null,
-            "xfail_reason": null,
-            "description": ""
-        },
-        {
-            "test_id": "tests/test_github_issue_automation.py::test_report_pull_request_permission_failure_is_nonzero",
-            "test_key": "d140819da4630a5211b0c8b859f7586c9d4daf8d6591fdb99a377e647cb27f7d",
-            "test_name": "test_report_pull_request_permission_failure_is_nonzero",
-            "file": "tests/test_github_issue_automation.py",
-            "module": "test_github_issue_automation",
-            "status": "passed",
-            "duration": 0.016,
-            "markers": [],
-            "test_type": [],
-            "category": [],
-            "priority": "unassigned",
-            "severity": "unassigned",
-            "error": null,
-            "xfail_reason": null,
-            "description": ""
-        },
-        {
-            "test_id": "tests/test_github_issue_automation.py::test_existing_report_pr_is_reused",
-            "test_key": "8a681053d4506a1c33d2711e55a08cd2117fcb08a1629300a8ace46fb450de67",
-            "test_name": "test_existing_report_pr_is_reused",
+            "test_id": "tests/test_github_issue_automation.py::test_dashboard_renders_xfail_issue_and_sanitized_screenshot_links",
+            "test_key": "f8091da682d99d34d1215e79ca359ce07d41d4f1e74a6b693695a7dab4362773",
+            "test_name": "test_dashboard_renders_xfail_issue_and_sanitized_screenshot_links",
             "file": "tests/test_github_issue_automation.py",
             "module": "test_github_issue_automation",
             "status": "passed",
@@ -187,7 +1159,105 @@
             "severity": "unassigned",
             "error": null,
             "xfail_reason": null,
-            "description": ""
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_api_unavailable_still_writes_sanitized_dashboard",
+            "test_key": "9c6fb5af687368fcabc0346be92313fd09958374baf9a820f57edeb4cb1b7355",
+            "test_name": "test_api_unavailable_still_writes_sanitized_dashboard",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.003,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_missing_issue_permission_is_reported_after_dashboard_is_saved",
+            "test_key": "25b22e785604978c275140f2dd373135e3423739821d5e6fafb70467e036d943",
+            "test_name": "test_missing_issue_permission_is_reported_after_dashboard_is_saved",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.002,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_report_pull_request_permission_failure_is_nonzero",
+            "test_key": "d140819da4630a5211b0c8b859f7586c9d4daf8d6591fdb99a377e647cb27f7d",
+            "test_name": "test_report_pull_request_permission_failure_is_nonzero",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.001,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_existing_report_pr_is_reused",
+            "test_key": "8a681053d4506a1c33d2711e55a08cd2117fcb08a1629300a8ace46fb450de67",
+            "test_name": "test_existing_report_pr_is_reused",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
         },
         {
             "test_id": "tests/test_github_issue_automation.py::test_new_report_pr_is_created_only_when_none_is_open",
@@ -204,7 +1274,13 @@
             "severity": "unassigned",
             "error": null,
             "xfail_reason": null,
-            "description": ""
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
         },
         {
             "test_id": "tests/test_github_issue_automation.py::test_github_api_url_encodes_pr_filters_and_propagates_403",
@@ -221,7 +1297,13 @@
             "severity": "unassigned",
             "error": null,
             "xfail_reason": null,
-            "description": ""
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
         },
         {
             "test_id": "tests/test_github_issue_automation.py::test_workflow_keeps_failed_pytest_red_and_scopes_write_permissions",
@@ -229,6 +1311,237 @@
             "test_name": "test_workflow_keeps_failed_pytest_red_and_scopes_write_permissions",
             "file": "tests/test_github_issue_automation.py",
             "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_github_issue_automation.py::test_workflow_uses_downloaded_artifact_root_paths",
+            "test_key": "464b95af12bc63ad97285c386450cc1a00765f787b4469d70e6db2259fc6ae20",
+            "test_name": "test_workflow_uses_downloaded_artifact_root_paths",
+            "file": "tests/test_github_issue_automation.py",
+            "module": "test_github_issue_automation",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_login.py::test_lg_001_login_with_valid_credentials",
+            "test_key": "39609c3b0ec86dc4d7512ce03743eca026ad753b547d0bfd03f524a83b3c06e3",
+            "test_name": "test_lg_001_login_with_valid_credentials",
+            "file": "tests/test_login.py",
+            "module": "test_login",
+            "status": "passed",
+            "duration": 2.295,
+            "markers": [
+                "high",
+                "positive",
+                "smoke"
+            ],
+            "test_type": [
+                "smoke"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "LG-001: Verify that a user with valid email and password logs in and reaches the dashboard.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_login.py::test_lg_002_login_with_wrong_password_shows_error",
+            "test_key": "d7c7eb7dc53bcb1643e6737b480de8e47ff1bf1d6dd5f757eb62aed76cf5d7ab",
+            "test_name": "test_lg_002_login_with_wrong_password_shows_error",
+            "file": "tests/test_login.py",
+            "module": "test_login",
+            "status": "passed",
+            "duration": 3.882,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "LG-002: Verify that a wrong password shows an error message and the user stays on the login page.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_payment_cards.py::test_pc_001_add_payment_card_successfully",
+            "test_key": "afadf355e53fffa0a64a507099e5b5a237557575d5fd9feae8e5c64a0241533c",
+            "test_name": "test_pc_001_add_payment_card_successfully",
+            "file": "tests/test_payment_cards.py",
+            "module": "test_payment_cards",
+            "status": "passed",
+            "duration": 5.592,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "PC-001: Add the example card and verify it appears in Payment Cards.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_payment_cards.py::test_pc_002_rejects_card_with_invalid_number",
+            "test_key": "f8602651a9ed32a9854ffbcc9dcd626aff79d07a1c84b02f7c35478ed842bed3",
+            "test_name": "test_pc_002_rejects_card_with_invalid_number",
+            "file": "tests/test_payment_cards.py",
+            "module": "test_payment_cards",
+            "status": "passed",
+            "duration": 1.57,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "PC-002: Reject a card number that fails the checksum validation.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_payment_cards.py::test_pc_003_remove_payment_card",
+            "test_key": "d96a798ca0e1e422a8cba8f0671384f168a47e2fc1769ee64cf0783e627aa27d",
+            "test_name": "test_pc_003_remove_payment_card",
+            "file": "tests/test_payment_cards.py",
+            "module": "test_payment_cards",
+            "status": "passed",
+            "duration": 8.639,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "PC-003: Remove a card created by this test from the cards list.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_payment_cards_api.py::test_add_payment_card_api_rejects_duplicate",
+            "test_key": "6160440475f9144ed19c1bccbf2a9770226faf0fbbecceb211bb3d17dc2b4482",
+            "test_name": "test_add_payment_card_api_rejects_duplicate",
+            "file": "tests/test_payment_cards_api.py",
+            "module": "test_payment_cards_api",
+            "status": "failed",
+            "duration": 8.144,
+            "markers": [
+                "api"
+            ],
+            "test_type": [
+                "api"
+            ],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "medium",
+            "error": "@pytest.mark.api\n    def test_add_payment_card_api_rejects_duplicate():\n        \"\"\"Add a card through the API and reject a second submission of it.\"\"\"\n        missing = [\n            name\n            for name, value in (\n                (\"DUMMYPAY_ANON_KEY\", DUMMYPAY_ANON_KEY),\n                (\"DUMMYPAY_EMAIL\", EMAIL),\n                (\"DUMMYPAY_PASSWORD\", PASSWORD),\n            )\n            if not value\n        ]\n        if missing:\n            pytest.fail(\n                f\"Set the required API test variables: {', '.join(missing)}.\"\n            )\n    \n        suffix = uuid4().hex[:8].upper().translate(\n            str.maketrans(\"[REDACTED_NUMBER]\", \"ABCDEFGHIJ\")\n        )\n        cardholder = f\"API TEST {suffix}\"\n        card = [REDACTED]\n            \"cardholderName\": cardholder,\n            \"cardNumber\": \"[REDACTED_NUMBER]\",\n            \"expiry\": \"03/30\",\n            \"cvv\": \"737\",\n        }\n        card_query = {\n            \"select\": (\n                \"id,cardholder_name,card_brand,last_four_digits,\"\n                \"expiration_month,expiration_year\"\n            ),\n            \"cardholder_name\": f\"eq.{cardholder}\",\n        }\n    \n        with closing(BackendBase()) as api:\n            api.sign_in(EMAIL, PASSWORD)\n            assert api.select(\"payment_cards\", **card_query) == [], (\n                \"The generated cardholder already has a saved payment card.\"\n            )\n    \n            try:\n                api.invoke(\"add-payment-card\", **card)\n    \n                created_cards = api.select(\"payment_cards\", **card_query)\n                assert len(created_cards) == 1, (\n                    \"The API did not create exactly one payment card.\"\n                )\n                created_card = created_cards[0]\n    \n>               with pytest.raises(ApiError):\n                     ^^^^^^^^^^^^^^^^^^^^^^^\nE               Failed: DID NOT RAISE ApiError\n\ntests/test_payment_cards_api.py:60: Failed",
+            "xfail_reason": null,
+            "description": "Add a card through the API and reject a second submission of it.",
+            "failure_phase": "call",
+            "failure_type": "Failed",
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_applicable",
+            "issue_url": "https://github.com/usereff/Project_-DummyPay/issues/31",
+            "issue_number": 31,
+            "xfail_eligible": false
+        },
+        {
+            "test_id": "tests/test_sendMoney.py::test_review_summary_parses_conversion_details[parameters]",
+            "test_key": "64d460c28213a75e51f37ca47de6ffe978aeced7b8a27f1719bb6eb9e8214943",
+            "test_name": "test_review_summary_parses_conversion_details[parameters]",
+            "file": "tests/test_sendMoney.py",
+            "module": "test_sendMoney",
             "status": "passed",
             "duration": 0.001,
             "markers": [],
@@ -238,7 +1551,841 @@
             "severity": "unassigned",
             "error": null,
             "xfail_reason": null,
-            "description": ""
+            "description": "Verify same-currency and converted review summaries are parsed correctly.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_sendMoney.py::test_review_summary_parses_conversion_details[parameters]",
+            "test_key": "c07f448378e43d561f3a3c2aa48216159e07488fbb6d955c1e3d13742a848cdc",
+            "test_name": "test_review_summary_parses_conversion_details[parameters]",
+            "file": "tests/test_sendMoney.py",
+            "module": "test_sendMoney",
+            "status": "passed",
+            "duration": 0.0,
+            "markers": [],
+            "test_type": [],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "Verify same-currency and converted review summaries are parsed correctly.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_sendMoney.py::test_sm_001_unregistered_email_shows_error",
+            "test_key": "2893d628b1deacaed2916d0beea779e36415fead02d8ca012c96c623f708828e",
+            "test_name": "test_sm_001_unregistered_email_shows_error",
+            "file": "tests/test_sendMoney.py",
+            "module": "test_sendMoney",
+            "status": "passed",
+            "duration": 3.19,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "SM-001: Verify that an error is displayed when entering an unregistered email.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_sendMoney.py::test_sm_002_registered_user_transfer_completes",
+            "test_key": "4a1c1bb49b108518d94b6fe89779a90b30f3558a76017786010761d82dfb3abb",
+            "test_name": "test_sm_002_registered_user_transfer_completes",
+            "file": "tests/test_sendMoney.py",
+            "module": "test_sendMoney",
+            "status": "passed",
+            "duration": 4.727,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "SM-002: Verify that sending money to a registered user completes the full flow.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_sendMoney.py::test_sm_003_cannot_send_money_to_self",
+            "test_key": "2ca45f997a8c83beffcda8bbb973ffd98b8675bc05a00945098948afb5ee0b2c",
+            "test_name": "test_sm_003_cannot_send_money_to_self",
+            "file": "tests/test_sendMoney.py",
+            "module": "test_sendMoney",
+            "status": "passed",
+            "duration": 2.207,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "SM-003: Verify that a user cannot send money to their own email.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_sendMoney.py::test_sm_004_invalid_amount_shows_error_and_blocks_transfer[parameters]",
+            "test_key": "0b85522d556f094c74a4a95c2bd08194d5a0747817b3d321030d0b7092809a05",
+            "test_name": "test_sm_004_invalid_amount_shows_error_and_blocks_transfer[parameters]",
+            "file": "tests/test_sendMoney.py",
+            "module": "test_sendMoney",
+            "status": "passed",
+            "duration": 2.364,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "SM-004: Verify zero and over-balance amounts are rejected in both amount modes.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_sendMoney.py::test_sm_004_invalid_amount_shows_error_and_blocks_transfer[parameters]",
+            "test_key": "4c0592797f32e0cf105752a1914e8c5d975ac091a8b6eb26a55165551174ba19",
+            "test_name": "test_sm_004_invalid_amount_shows_error_and_blocks_transfer[parameters]",
+            "file": "tests/test_sendMoney.py",
+            "module": "test_sendMoney",
+            "status": "passed",
+            "duration": 2.885,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "SM-004: Verify zero and over-balance amounts are rejected in both amount modes.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_sendMoney.py::test_sm_004_invalid_amount_shows_error_and_blocks_transfer[parameters]",
+            "test_key": "09260230d26bb7230563da5ee76b0383615e05852ef2bf902c67304c59717e55",
+            "test_name": "test_sm_004_invalid_amount_shows_error_and_blocks_transfer[parameters]",
+            "file": "tests/test_sendMoney.py",
+            "module": "test_sendMoney",
+            "status": "passed",
+            "duration": 2.365,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "SM-004: Verify zero and over-balance amounts are rejected in both amount modes.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_sendMoney.py::test_sm_004_invalid_amount_shows_error_and_blocks_transfer[parameters]",
+            "test_key": "a3488f9c3413668f22be775c0d53002090b1d1ce6fe04647759bab1a962b5a07",
+            "test_name": "test_sm_004_invalid_amount_shows_error_and_blocks_transfer[parameters]",
+            "file": "tests/test_sendMoney.py",
+            "module": "test_sendMoney",
+            "status": "passed",
+            "duration": 2.639,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "SM-004: Verify zero and over-balance amounts are rejected in both amount modes.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_sendmoney_api.py::test_sendmoney_via_api_debits_wallet_and_records_transaction",
+            "test_key": "95609a9b55538e8b5b7af934571084c97f142d4bf1debf789638d8253fa4696e",
+            "test_name": "test_sendmoney_via_api_debits_wallet_and_records_transaction",
+            "file": "tests/test_sendmoney_api.py",
+            "module": "test_sendmoney_api",
+            "status": "passed",
+            "duration": 2.018,
+            "markers": [
+                "api"
+            ],
+            "test_type": [
+                "api"
+            ],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "Complete an API transfer and verify its balance and ledger effects.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_001_history_page_shows_transactions_and_pagination",
+            "test_key": "7e4976c4c307b87ff784bd7548b6b5fc3dd6717a46a568b226dc1eb90f033074",
+            "test_name": "test_th_001_history_page_shows_transactions_and_pagination",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 1.926,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-001: Verify the history page and its transaction list are displayed.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_002_type_filter_shows_matching_transactions[parameters]",
+            "test_key": "2e679fc6fa462ababad04395abbcf16525abde41e0c7d9081a8d966f94c5143b",
+            "test_name": "test_th_002_type_filter_shows_matching_transactions[parameters]",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 2.342,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-002: Verify that the type filter only shows the selected transaction type.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_002_type_filter_shows_matching_transactions[parameters]",
+            "test_key": "3beed1549a891b028a0a7df2cdc691c7414013eea5538b3b5eae9e2277417b92",
+            "test_name": "test_th_002_type_filter_shows_matching_transactions[parameters]",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 2.284,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-002: Verify that the type filter only shows the selected transaction type.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_003_currency_filter_shows_matching_transactions[parameters]",
+            "test_key": "99282b938e71a1e2068ec415f9a22bfa7ce8d1eb60d7f2521557ee4c80c409d9",
+            "test_name": "test_th_003_currency_filter_shows_matching_transactions[parameters]",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 2.633,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-003: Verify type and currency filters return matching transaction rows.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_003_currency_filter_shows_matching_transactions[parameters]",
+            "test_key": "97d10f7af78b220689da2d8368a00d92cc13e1a4f2c66a7923a41ef489b45cbf",
+            "test_name": "test_th_003_currency_filter_shows_matching_transactions[parameters]",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 2.645,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-003: Verify type and currency filters return matching transaction rows.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_004_valid_date_range_keeps_matching_transactions",
+            "test_key": "740b6979202f62f6fe0fb0a5a47686a473f42d2e3d18817cf098fb3f6d4525d2",
+            "test_name": "test_th_004_valid_date_range_keeps_matching_transactions",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 1.912,
+            "markers": [
+                "medium",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-004: Verify a broad valid date range includes the existing transactions.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_005_date_range_without_transactions_shows_empty_state",
+            "test_key": "61ca177b55cdcf9217fd0488e6010598f5ee84a945534ae2a610e94931224d64",
+            "test_name": "test_th_005_date_range_without_transactions_shows_empty_state",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 2.115,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-005: Verify a date range with no matching data shows the empty state.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_006_reversed_date_range_shows_no_transactions",
+            "test_key": "c27e0aa4c36a418c38c0c3e52a4eede3bfaa0a53e1df392a629936c1771444f9",
+            "test_name": "test_th_006_reversed_date_range_shows_no_transactions",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 2.199,
+            "markers": [
+                "medium",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-006: Verify a start date later than the end date returns no transactions.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_007_clear_resets_all_history_filters",
+            "test_key": "c809861558702149c67e2b989a37d486839e9de3e5b64f8edc47775b377af532",
+            "test_name": "test_th_007_clear_resets_all_history_filters",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "xfailed",
+            "duration": 7.112,
+            "markers": [
+                "medium",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "medium",
+            "severity": "medium",
+            "error": null,
+            "xfail_reason": "Clear currently leaves the selected currency filter active. https://github.com/usereff/Project_-DummyPay/issues/26",
+            "description": "TH-007: Verify Clear resets both date fields and selected filters.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": true,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured",
+            "issue_url": "https://github.com/usereff/Project_-DummyPay/issues/26",
+            "issue_number": 26
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_008_pagination_moves_forward_and_back",
+            "test_key": "f607b020decb1c69602ec5069415dee590b5813c34a66729a426964ac06fec84",
+            "test_name": "test_th_008_pagination_moves_forward_and_back",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 1.961,
+            "markers": [
+                "medium",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-008: Verify Next and Previous navigate between transaction pages.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_transaction_history.py::test_th_009_transaction_row_opens_and_closes_details",
+            "test_key": "0e1f31304fd680f84755fba19ac1b544fe3468b7acac883b5bf2e0282dd5b35d",
+            "test_name": "test_th_009_transaction_row_opens_and_closes_details",
+            "file": "tests/test_transaction_history.py",
+            "module": "test_transaction_history",
+            "status": "passed",
+            "duration": 2.248,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "TH-009: Verify selecting a transaction shows its details.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_wallets.py::test_wl_001_conversion_preview_equals_amount_times_rate",
+            "test_key": "9143d89b832d5dc40bf77384eb12ea94070c8a08574b7e6340a168b3e7df7026",
+            "test_name": "test_wl_001_conversion_preview_equals_amount_times_rate",
+            "file": "tests/test_wallets.py",
+            "module": "test_wallets",
+            "status": "passed",
+            "duration": 2.047,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "WL-001: Verify that the converted amount equals the entered amount multiplied by the rate.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_wallets.py::test_wl_002_total_balance_equals_sum_of_wallets",
+            "test_key": "5d95d60b36f5ad44ec5225551789ea044ee5dbd93883c49bb6100977eeaac777",
+            "test_name": "test_wl_002_total_balance_equals_sum_of_wallets",
+            "file": "tests/test_wallets.py",
+            "module": "test_wallets",
+            "status": "passed",
+            "duration": 1.335,
+            "markers": [
+                "high",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "WL-002: Verify that the total balance equals the sum of all wallets converted to the display currency.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_wallets.py::test_wl_003_swap_reverses_currencies",
+            "test_key": "76a05529e20f9b9f479ddd1eacc0ef8cccfc67eda9351a1eed6770f8e35e813e",
+            "test_name": "test_wl_003_swap_reverses_currencies",
+            "file": "tests/test_wallets.py",
+            "module": "test_wallets",
+            "status": "passed",
+            "duration": 1.565,
+            "markers": [
+                "medium",
+                "positive",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "positive"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "WL-003: Verify that Swap reverses the From and To currencies and the rates are inverse.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_wallets.py::test_wl_004_negative_amount_shows_error",
+            "test_key": "a6650c0be70dfe1416c313995203e754de4095b53f9de69e72788962f242b5b3",
+            "test_name": "test_wl_004_negative_amount_shows_error",
+            "file": "tests/test_wallets.py",
+            "module": "test_wallets",
+            "status": "passed",
+            "duration": 1.34,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "WL-004: Verify that a negative amount shows a validation error and no converted amount.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_wallets.py::test_wl_005_letters_in_amount_show_error",
+            "test_key": "f5ac42744983dd946b114b3bb076426f9e8c01fe5aa61e7aa6d7cd437bef9c34",
+            "test_name": "test_wl_005_letters_in_amount_show_error",
+            "file": "tests/test_wallets.py",
+            "module": "test_wallets",
+            "status": "passed",
+            "duration": 1.43,
+            "markers": [
+                "high",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "high",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "WL-005: Verify that letters in the Amount field show a validation error and no converted amount.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_wallets.py::test_wl_006_zero_amount_shows_error",
+            "test_key": "7d145e1354545579a6871f4a036173284a6202671313abe873cf27aa114d4a27",
+            "test_name": "test_wl_006_zero_amount_shows_error",
+            "file": "tests/test_wallets.py",
+            "module": "test_wallets",
+            "status": "passed",
+            "duration": 1.456,
+            "markers": [
+                "medium",
+                "negative",
+                "regression"
+            ],
+            "test_type": [
+                "regression"
+            ],
+            "category": [
+                "negative"
+            ],
+            "priority": "medium",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "WL-006: Verify that an amount of zero shows a validation error and no converted amount.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
+        },
+        {
+            "test_id": "tests/test_wallets_api.py::test_get_wallets_via_api",
+            "test_key": "7d5033c04f2ccdf190268fe65f50ddfab97f91003ee340ba566864cf6a14fd06",
+            "test_name": "test_get_wallets_via_api",
+            "file": "tests/test_wallets_api.py",
+            "module": "test_wallets_api",
+            "status": "passed",
+            "duration": 0.229,
+            "markers": [
+                "api"
+            ],
+            "test_type": [
+                "api"
+            ],
+            "category": [],
+            "priority": "unassigned",
+            "severity": "unassigned",
+            "error": null,
+            "xfail_reason": null,
+            "description": "Read the authenticated user's wallets and verify the response shape.",
+            "failure_phase": null,
+            "failure_type": null,
+            "xfail_marker_present": false,
+            "failure_timestamp": null,
+            "screenshot_path": null,
+            "screenshot_status": "not_captured"
         }
-    ]
+    ],
+    "commit": "46cf38602cdc1202185d015bc5b474408d288364",
+    "automation": {
+        "issue_sync": "completed",
+        "xfail_persistence": "completed"
+    }
 }
