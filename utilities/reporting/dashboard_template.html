@@ -149,6 +149,18 @@
                                 Skipped
                                 <strong id="legend-skipped">0</strong>
                             </div>
+
+                            <div>
+                                <span class="legend-dot purple-bg"></span>
+                                XFailed
+                                <strong id="legend-xfailed">0</strong>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot orange-bg"></span>
+                                XPassed
+                                <strong id="legend-xpassed">0</strong>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -226,6 +238,8 @@
                         <option value="all">All statuses</option>
                         <option value="passed">Passed</option>
                         <option value="failed">Failed</option>
+                        <option value="xfailed">XFailed</option>
+                        <option value="xpassed">XPassed</option>
                         <option value="skipped">Skipped</option>
                     </select>
                 </div>
@@ -238,7 +252,9 @@
                                 <th>MODULE</th>
                                 <th>STATUS</th>
                                 <th>PRIORITY</th>
+                                <th>SEVERITY</th>
                                 <th>TYPE</th>
+                                <th>BUG ISSUE</th>
                                 <th>DURATION</th>
                             </tr>
                         </thead>
@@ -262,6 +278,7 @@
                 <div>
                     <h2>Failure Analysis</h2>
                     <p>Detailed information about failed tests</p>
+                    <p id="automation-status"></p>
                 </div>
             </div>
 
@@ -309,6 +326,22 @@ function escapeHTML(value) {
     })[char]);
 }
 
+function safeIssueUrl(value) {
+    try {
+        const url = new URL(value);
+        if (
+            url.protocol !== "https:" ||
+            url.hostname !== "github.com" ||
+            !/^\/[^/]+\/[^/]+\/issues\/\d+$/.test(url.pathname)
+        ) {
+            return "";
+        }
+        return url.href;
+    } catch {
+        return "";
+    }
+}
+
 
 function formatDuration(seconds) {
     if (seconds >= 60) {
@@ -343,15 +376,20 @@ function renderSummary() {
     setText("legend-passed", summary.passed ?? 0);
     setText("legend-failed", summary.failed ?? 0);
     setText("legend-skipped", summary.skipped ?? 0);
+    setText("legend-xfailed", summary.xfailed ?? 0);
+    setText("legend-xpassed", summary.xpassed ?? 0);
 
     const failed = summary.failed ?? 0;
+    const xpassed = summary.xpassed ?? 0;
+    const hasFailures =
+        failed > 0 || xpassed > 0 || (summary.exit_status ?? 0) !== 0;
 
     setText(
         "run-status-text",
-        failed > 0 ? "Completed with failures" : "Completed"
+        hasFailures ? "Completed with failures" : "Completed"
     );
 
-    if (failed > 0) {
+    if (hasFailures) {
         document.querySelector(".run-status").classList.add("has-failures");
     }
 }
@@ -362,7 +400,9 @@ function renderDonutChart() {
     const passed = summary.passed ?? 0;
     const failed = summary.failed ?? 0;
     const skipped = summary.skipped ?? 0;
-    const total = passed + failed + skipped;
+    const xfailed = summary.xfailed ?? 0;
+    const xpassed = summary.xpassed ?? 0;
+    const total = passed + failed + skipped + xfailed + xpassed;
 
     const radius = 42;
     const circumference = 2 * Math.PI * radius;
@@ -370,7 +410,9 @@ function renderDonutChart() {
     const segments = [
         { value: passed, color: "#16a779" },
         { value: failed, color: "#ef5350" },
-        { value: skipped, color: "#94a3b8" }
+        { value: skipped, color: "#94a3b8" },
+        { value: xfailed, color: "#8064d8" },
+        { value: xpassed, color: "#f59e0b" }
     ];
 
     let offset = 0;
@@ -519,6 +561,7 @@ function renderTestTable() {
         filtered.map(test => {
 
             const markers = (test.test_type || []).join(", ") || "-";
+            const issueUrl = safeIssueUrl(test.issue_url);
 
             return `
                 <tr>
@@ -540,7 +583,17 @@ function renderTestTable() {
                         </span>
                     </td>
 
+                    <td>
+                        ${escapeHTML(test.severity || (["failed", "xfailed", "xpassed"].includes(test.status) ? "medium" : "-"))}
+                    </td>
+
                     <td>${escapeHTML(markers)}</td>
+
+                    <td>
+                        ${issueUrl
+                            ? `<a href="${escapeHTML(issueUrl)}" target="_blank" rel="noopener noreferrer">Issue #${escapeHTML(test.issue_number || "")}</a>`
+                            : "-"}
+                    </td>
 
                     <td>${formatDuration(test.duration || 0)}</td>
                 </tr>
@@ -552,16 +605,32 @@ function renderTestTable() {
 
 function renderFailures() {
 
-    const failures = tests.filter(test => test.status === "failed");
+    const failures = tests.filter(
+        test =>
+            test.status === "failed" ||
+            test.status === "xfailed" ||
+            test.status === "xpassed" ||
+            test.issue_url
+    );
 
     const container = document.getElementById("failure-container");
 
     if (!failures.length) {
+        if ((summary.exit_status ?? 0) !== 0) {
+            container.innerHTML = `
+                <div class="failure-card">
+                    <h3>Pytest session failed</h3>
+                    <p>Pytest exited with status ${escapeHTML(summary.exit_status)} before it could report an individual failing test.</p>
+                </div>
+            `;
+            return;
+        }
+
         container.innerHTML = `
             <div class="success-panel">
                 <span>✓</span>
                 <div>
-                    <strong>No test failures detected</strong>
+                    <strong>No test failures or linked bug issues</strong>
                     <p>All collected tests passed successfully.</p>
                 </div>
             </div>
@@ -575,9 +644,24 @@ function renderFailures() {
 
             <p>${escapeHTML(test.file)}</p>
 
-            <pre>${escapeHTML(test.error || "No error details available.")}</pre>
+            <p>Status: ${escapeHTML(test.status)} · Priority: ${escapeHTML(test.priority || "unassigned")} · Severity: ${escapeHTML(test.severity || "medium")}</p>
+
+            ${safeIssueUrl(test.issue_url)
+                ? `<p><a href="${escapeHTML(safeIssueUrl(test.issue_url))}" target="_blank" rel="noopener noreferrer">View GitHub issue #${escapeHTML(test.issue_number || "")}</a></p>`
+                : ""}
+
+            <pre>${escapeHTML(test.error || test.xfail_reason || "No error details available.")}</pre>
         </div>
     `).join("");
+}
+
+function renderAutomationStatus() {
+    const automation = report.automation || {};
+    const issueStatus = automation.issue_sync || "not_needed";
+    const message = automation.issue_sync_error
+        ? `Issue reporting failed (${automation.issue_sync_error}).`
+        : `Issue reporting: ${issueStatus}.`;
+    setText("automation-status", message);
 }
 
 
@@ -594,6 +678,7 @@ renderModuleChart();
 renderEnvironment();
 renderTestTable();
 renderFailures();
+renderAutomationStatus();
 
 </script>
 

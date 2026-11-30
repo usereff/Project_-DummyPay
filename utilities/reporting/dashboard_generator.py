@@ -1,5 +1,6 @@
 
 import json
+import os
 from pathlib import Path
 
 
@@ -8,10 +9,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 REPORTS_DIR = PROJECT_ROOT / "reports"
 REPORTING_DIR = Path(__file__).resolve().parent
 
-DATA_FILE = REPORTS_DIR / "test_results.json"
+DATA_FILE = Path(os.environ.get(
+    "DUMMYPAY_TEST_REPORT_PATH",
+    REPORTS_DIR / "test_results.json",
+))
 TEMPLATE_FILE = REPORTING_DIR / "dashboard_template.html"
 CSS_FILE = REPORTING_DIR / "dashboard.css"
-OUTPUT_FILE = REPORTS_DIR / "dashboard.html"
+OUTPUT_FILE = Path(os.environ.get(
+    "DUMMYPAY_DASHBOARD_PATH",
+    REPORTS_DIR / "dashboard.html",
+))
 
 
 def load_report_data():
@@ -51,7 +58,7 @@ def generate_dashboard():
     html = template.replace("__DASHBOARD_CSS__", css)
     html = html.replace("__REPORT_DATA__", report_json)
 
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     OUTPUT_FILE.write_text(html, encoding="utf-8")
 
