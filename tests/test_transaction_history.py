@@ -126,7 +126,7 @@ def test_th_006_reversed_date_range_shows_no_transactions(logged_in_page):
 @pytest.mark.positive
 @pytest.mark.medium
 @pytest.mark.xfail(
-    reason="Clear currently leaves the selected currency filter active.",
+    reason="Clear currently leaves the selected currency filter active. https://github.com/usereff/Project_-DummyPay/issues/26",
     strict=True,
 )
 def test_th_007_clear_resets_all_history_filters(logged_in_page):
