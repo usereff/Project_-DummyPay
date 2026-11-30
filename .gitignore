@@ -3,3 +3,9 @@ auth.json
 .auth/
 __pycache__/
 .pytest_cache/
+*.html
+!/utilities/reporting/dashboard_template.html
+TEST_results.json
+
+#reports
+/reports

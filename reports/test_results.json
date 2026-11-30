@@ -16,6 +16,7 @@
         "xpassed": 0,
         "skipped": 0,
         "pass_rate": 98.82,
+        "pass_rate": 0,
         "exit_status": 0
     },
     "tests": [
