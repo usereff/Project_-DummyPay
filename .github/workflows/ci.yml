@@ -56,6 +56,11 @@ jobs:
       - name: Clear previous test report
         run: rm -f reports/test_results.json reports/dashboard.html
 
+      - name: Collect complete pytest suite
+        id: collection
+        continue-on-error: true
+        run: python -m pytest --collect-only -q
+
       - name: Run tests that do not require credentials
         id: pytest
         continue-on-error: true
@@ -77,11 +82,15 @@ jobs:
           path: |
             reports/test_results.json
             reports/dashboard.html
+            reports/failure_screenshots/
           if-no-files-found: error
           retention-days: 7
 
       - name: Preserve pytest failure status
-        if: ${{ always() && steps.pytest.outcome == 'failure' }}
+        if: >-
+          ${{ always() &&
+          (steps.collection.outcome == 'failure' ||
+          steps.pytest.outcome == 'failure') }}
         run: exit 1
 
       - name: Report dashboard generation failure
@@ -181,6 +190,7 @@ jobs:
           path: |
             reports/test_results.json
             reports/dashboard.html
+            reports/failure_screenshots/
           if-no-files-found: error
           retention-days: 7
 
@@ -237,6 +247,12 @@ jobs:
           DUMMYPAY_DASHBOARD_PATH: ${{ runner.temp }}/pytest-report/dashboard.html
         run: python -m utilities.reporting.github_issue_automation sync-issues
 
+      - name: Preserve automation tools for report-branch updates
+        if: ${{ always() && steps.issues.outputs.has_failures == 'true' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/automation-source"
+          cp -R utilities "$RUNNER_TEMP/automation-source/utilities"
+
       - name: Prepare report branch
         id: report-branch
         if: ${{ always() && steps.issues.outputs.has_failures == 'true' }}
@@ -244,6 +260,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_BRANCH: automation/test-failure-reports
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DUMMYPAY_TEST_REPORT_PATH: reports/test_results.json
+          DUMMYPAY_DASHBOARD_PATH: reports/dashboard.html
+          DUMMYPAY_SCREENSHOTS_PATH: ${{ runner.temp }}/pytest-report/failure_screenshots
+          PYTHONPATH: ${{ runner.temp }}/automation-source
         shell: bash
         run: |
           gh auth setup-git
@@ -259,7 +280,23 @@ jobs:
           mkdir -p reports
           cp "$RUNNER_TEMP/pytest-report/test_results.json" reports/test_results.json
           cp "$RUNNER_TEMP/pytest-report/dashboard.html" reports/dashboard.html
+          if ! python "$RUNNER_TEMP/automation-source/utilities/reporting/github_issue_automation.py" prepare-failure-assets; then
+            screenshot_asset_prepare_failed=true
+            echo "::warning::Could not prepare all failure screenshot assets."
+          else
+            screenshot_asset_prepare_failed=false
+          fi
+          if python "$RUNNER_TEMP/automation-source/utilities/reporting/github_issue_automation.py" apply-xfails; then
+            xfail_apply_failed=false
+          else
+            xfail_apply_failed=true
+            echo "::warning::One or more XFAIL annotations could not be prepared."
+          fi
           git add reports/test_results.json reports/dashboard.html
+          if [[ -n "$(find reports/failure_screenshots -type f -name '*.png' -print -quit)" ]]; then
+            git add -f reports/failure_screenshots
+          fi
+          git add tests
           if git diff --cached --quiet; then
             echo "report_changed=false" >> "$GITHUB_OUTPUT"
             echo "report_branch_available=$branch_exists" >> "$GITHUB_OUTPUT"
@@ -271,21 +308,82 @@ jobs:
             echo "report_changed=true" >> "$GITHUB_OUTPUT"
             echo "report_branch_available=true" >> "$GITHUB_OUTPUT"
           fi
+          echo "xfail_apply_failed=$xfail_apply_failed" >> "$GITHUB_OUTPUT"
+          echo "screenshot_asset_prepare_failed=$screenshot_asset_prepare_failed" >> "$GITHUB_OUTPUT"
+
+      - name: Attach screenshots to existing issues
+        id: attach-screenshots
+        if: >-
+          ${{ always() && steps.report-branch.outcome == 'success' &&
+          steps.report-branch.outputs.report_branch_available == 'true' &&
+          steps.issues.outputs.has_failures == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          REPORT_BRANCH: automation/test-failure-reports
+          DUMMYPAY_TEST_REPORT_PATH: reports/test_results.json
+          DUMMYPAY_DASHBOARD_PATH: reports/dashboard.html
+          PYTHONPATH: ${{ runner.temp }}/automation-source
+        continue-on-error: true
+        run: >-
+          python
+          "$RUNNER_TEMP/automation-source/utilities/reporting/github_issue_automation.py"
+          attach-screenshots
+
+      - name: Publish screenshot attachment status
+        id: screenshot-status
+        if: >-
+          ${{ always() && steps.report-branch.outcome == 'success' &&
+          steps.report-branch.outputs.report_branch_available == 'true' &&
+          steps.issues.outputs.has_failures == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_BRANCH: automation/test-failure-reports
+        shell: bash
+        run: |
+          gh auth setup-git
+          git add reports/test_results.json reports/dashboard.html
+          if git diff --cached --quiet; then
+            echo "report_changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "docs: record failure screenshot status"
+            git push origin "$REPORT_BRANCH"
+            echo "report_changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Create or reuse report pull request
         id: pull-request
-        if: ${{ always() && steps.report-branch.outcome == 'success' && steps.report-branch.outputs.report_branch_available == 'true' && steps.issues.outputs.has_failures == 'true' }}
+        if: >-
+          ${{ always() && steps.report-branch.outcome == 'success' &&
+          steps.report-branch.outputs.report_branch_available == 'true' &&
+          steps.issues.outputs.has_failures == 'true' }}
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           REPORT_BRANCH: automation/test-failure-reports
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           DUMMYPAY_TEST_REPORT_PATH: ${{ runner.temp }}/pytest-report/test_results.json
           DUMMYPAY_DASHBOARD_PATH: ${{ runner.temp }}/pytest-report/dashboard.html
-        run: python -m utilities.reporting.github_issue_automation create-pr
+          PYTHONPATH: ${{ runner.temp }}/automation-source
+        run: >-
+          python
+          "$RUNNER_TEMP/automation-source/utilities/reporting/github_issue_automation.py"
+          create-pr
 
       - name: Report automation failures separately
-        if: ${{ always() && (steps.issues.outcome == 'failure' || steps.report-branch.outcome == 'failure' || steps.pull-request.outcome == 'failure') }}
+        if: >-
+          ${{ always() &&
+          (steps.issues.outcome == 'failure' ||
+          steps.report-branch.outcome == 'failure' ||
+          steps.report-branch.outputs.xfail_apply_failed == 'true' ||
+          steps.report-branch.outputs.screenshot_asset_prepare_failed == 'true' ||
+          steps.attach-screenshots.outcome == 'failure' ||
+          steps.attach-screenshots.outputs.screenshot_upload_failed == 'true' ||
+          steps.screenshot-status.outcome == 'failure' ||
+          steps.pull-request.outcome == 'failure') }}
         run: |
           echo "::error::Failure-report automation failed. See the issue and pull-request steps above."
           exit 1

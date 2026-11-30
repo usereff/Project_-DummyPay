@@ -7,7 +7,7 @@ import platform
 import re
 import sys
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -27,6 +27,172 @@ KNOWN_MARKERS = {
     "api",
 }
 
+
+_SCREENSHOT_REDACTION_SCRIPT = r"""
+() => {
+    if (document.querySelector("canvas, video, iframe")) {
+        return false;
+    }
+
+    const sensitivePatterns = [
+        /\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b/g,
+        /\b(?:\d[\s-]*){6,19}\b/g,
+        /[$€£]\s*[\d,.]+/g,
+        /\b(?:account|card|iban|cvv|cvc|payment|balance|amount|recipient|wallet)\b.{0,50}/gi,
+        /\b(?:visa|mastercard|amex|american express|discover)\b.{0,32}/gi,
+        /\b(?:card ending in|last four digits?)\b.{0,32}/gi,
+        /\b(?:hello|hi|welcome(?: back)?)\s+[^.!?\n]{1,60}/gi,
+        /\b(?:password|passwd|token|secret|api[_-]?key)\s*[:=]\s*\S+/gi,
+        /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}(?:\.[A-Za-z0-9_-]+)?\b/g
+    ];
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    while (walker.nextNode()) {
+        let text = walker.currentNode.nodeValue;
+        for (const pattern of sensitivePatterns) {
+            text = text.replace(pattern, "[REDACTED]");
+        }
+        walker.currentNode.nodeValue = text;
+    }
+
+    document.querySelectorAll(
+        "input, textarea, select, [contenteditable='true']"
+    ).forEach(element => {
+        if ("value" in element) {
+            element.value = "";
+        }
+        element.setAttribute("value", "");
+        element.setAttribute("placeholder", "");
+        element.setAttribute("aria-label", "[REDACTED]");
+        element.textContent = "";
+    });
+
+    document.querySelectorAll(
+        "header, [role='banner'], table tbody, [role='grid'], " +
+        "[data-testid*='transaction' i], [data-testid*='account' i], " +
+        "[data-testid*='payment' i], [data-testid*='card' i], " +
+        "[data-testid*='wallet' i], [data-testid*='profile' i], " +
+        "[data-testid*='user' i], [class*='profile' i], " +
+        "[class*='user' i], [class*='account' i], [class*='card' i], " +
+        "[class*='payment' i], [class*='user-menu' i]"
+    ).forEach(element => {
+        element.textContent = "[REDACTED]";
+    });
+
+    document.querySelectorAll("img").forEach(image => {
+        image.removeAttribute("src");
+        image.setAttribute("alt", "[REDACTED IMAGE]");
+    });
+
+    document.querySelectorAll("[title]").forEach(element => {
+        element.removeAttribute("title");
+    });
+
+    document.querySelectorAll(
+        "[name*='password' i], [id*='password' i], " +
+        "[name*='token' i], [id*='token' i], " +
+        "[name*='secret' i], [id*='secret' i], " +
+        "[autocomplete*='cc-' i]"
+    ).forEach(element => {
+        element.textContent = "[REDACTED]";
+    });
+
+    const remainingText = document.body.innerText;
+    return !sensitivePatterns.some(pattern => {
+        pattern.lastIndex = 0;
+        return pattern.test(remainingText);
+    });
+}
+"""
+
+
+def _find_playwright_page(item):
+    for value in item.funcargs.values():
+        if callable(getattr(value, "screenshot", None)) and callable(
+            getattr(value, "evaluate", None)
+        ):
+            return value
+
+        page = getattr(value, "page", None)
+        if callable(getattr(page, "screenshot", None)) and callable(
+            getattr(page, "evaluate", None)
+        ):
+            return page
+
+    return None
+
+
+def _warn_screenshot_failure(item, message):
+    try:
+        item.warn(pytest.PytestWarning(message))
+    except Exception as error:
+        print(
+            "Failure screenshot warning could not be recorded "
+            f"({type(error).__name__})."
+        )
+
+
+def _capture_failure_screenshot(item):
+    if "api" in item.keywords:
+        return {"screenshot_status": "not_applicable"}
+
+    failure_time = datetime.now(timezone.utc)
+    try:
+        page = _find_playwright_page(item)
+        if page is None:
+            return {"screenshot_status": "not_available"}
+
+        sanitized = page.evaluate(_SCREENSHOT_REDACTION_SCRIPT)
+        if sanitized is not True:
+            _warn_screenshot_failure(
+                item,
+                "Screenshot skipped because sensitive content could not "
+                "be safely sanitized.",
+            )
+            return {
+                "failure_timestamp": failure_time.isoformat(),
+                "screenshot_status": "unsafe_skipped",
+            }
+
+        node_id = _safe_node_id(item.nodeid)
+        node_hash = (_dashboard_data or {}).get("test_keys", {}).get(
+            item.nodeid,
+            _stable_test_key(item.nodeid),
+        )[:12]
+        slug = re.sub(r"[^A-Za-z0-9._-]+", "_", node_id.replace("::", "__"))
+        timestamp = failure_time.strftime("%Y%m%dT%H%M%S.%fZ")
+        filename = f"{slug[:100]}__{timestamp}__{node_hash}.png"
+        screenshot_dir = (
+            Path(item.config.rootpath)
+            / "reports"
+            / "failure_screenshots"
+        )
+        screenshot_dir.mkdir(parents=True, exist_ok=True)
+        screenshot_path = screenshot_dir / filename
+        page.screenshot(path=str(screenshot_path), full_page=True)
+        relative_path = screenshot_path.relative_to(
+            Path(item.config.rootpath)
+        ).as_posix()
+        return {
+            "failure_timestamp": failure_time.isoformat(),
+            "screenshot_path": relative_path,
+            "screenshot_status": "captured",
+        }
+    except Exception as error:
+        _warn_screenshot_failure(
+            item,
+            f"Failure screenshot could not be captured "
+            f"({type(error).__name__}).",
+        )
+        return {
+            "failure_timestamp": failure_time.isoformat(),
+            "screenshot_status": "capture_failed",
+        }
+
+
 def _safe_node_id(nodeid):
     parts = nodeid.split("::")
     test_name = parts[-1]
@@ -35,6 +201,13 @@ def _safe_node_id(nodeid):
         function_name = f"{function_name}[parameters]"
     parts[-1] = function_name
     return "::".join(parts)
+
+
+def _stable_test_key(nodeid, parameter_index=1):
+    safe_nodeid = _safe_node_id(nodeid)
+    if safe_nodeid != nodeid:
+        safe_nodeid = f"{safe_nodeid}::parameter-case-{parameter_index}"
+    return hashlib.sha256(safe_nodeid.encode("utf-8")).hexdigest()
 
 
 def pytest_runtest_logreport(report):
@@ -52,12 +225,33 @@ def pytest_runtest_logreport(report):
         "duration": report.duration,
         "error": str(report.longrepr) if report.failed else None,
         "wasxfail": getattr(report, "wasxfail", None),
+        "failure_type": getattr(report, "failure_type", None),
+        "screenshot": getattr(report, "failure_screenshot", {}),
         "markers": [
             marker
             for marker in KNOWN_MARKERS
             if marker in report.keywords
         ],
     })
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    if report.when != "call":
+        return
+
+    report.failure_type = (
+        call.excinfo.type.__name__
+        if call.excinfo is not None
+        else None
+    )
+    report.failure_screenshot = (
+        _capture_failure_screenshot(item)
+        if report.failed
+        else {}
+    )
 
 
 _dashboard_data = None
@@ -72,6 +266,8 @@ def pytest_sessionstart(session):
         "started_at": datetime.now().astimezone().isoformat(),
         "tests": defaultdict(list),
         "descriptions": {},
+        "xfail_markers": {},
+        "test_keys": {},
     }
 
 
@@ -81,13 +277,34 @@ def pytest_collection_modifyitems(session, config, items):
     if _dashboard_data is None:
         return
 
-    _dashboard_data["descriptions"] = {
-        item.nodeid: inspect.getdoc(getattr(item, "obj", None)) or ""
-        for item in items
-    }
+    parameter_counts = defaultdict(int)
+    for item in items:
+        safe_nodeid = _safe_node_id(item.nodeid)
+        parameter_counts[safe_nodeid] += 1
+        indices = getattr(getattr(item, "callspec", None), "indices", None)
+        parameter_identity = (
+            json.dumps(sorted(indices.items()), separators=(",", ":"))
+            if indices is not None
+            else parameter_counts[safe_nodeid]
+        )
+        _dashboard_data["test_keys"][item.nodeid] = _stable_test_key(
+            item.nodeid,
+            parameter_identity,
+        )
+        _dashboard_data["descriptions"][item.nodeid] = (
+            inspect.getdoc(getattr(item, "obj", None)) or ""
+        )
+        _dashboard_data["xfail_markers"][item.nodeid] = (
+            item.get_closest_marker("xfail") is not None
+        )
 
 
-def _build_test_results(raw_tests, descriptions=None):
+def _build_test_results(
+    raw_tests,
+    descriptions=None,
+    xfail_markers=None,
+    test_keys=None,
+):
     """Convert individual phase reports into one result per test."""
 
     results = []
@@ -127,6 +344,18 @@ def _build_test_results(raw_tests, descriptions=None):
             for phase in phases
             if phase["error"]
         ]
+        failed_phase = next(
+            (phase for phase in phases if phase["outcome"] == "failed"),
+            {},
+        )
+        screenshot_data = next(
+            (
+                phase["screenshot"]
+                for phase in phases
+                if phase.get("screenshot")
+            ),
+            {},
+        )
 
         safe_nodeid = _safe_node_id(nodeid)
         test_file = safe_nodeid.split("::")[0]
@@ -134,9 +363,10 @@ def _build_test_results(raw_tests, descriptions=None):
 
         test = {
             "test_id": safe_nodeid,
-            "test_key": hashlib.sha256(
-                safe_nodeid.encode("utf-8")
-            ).hexdigest(),
+            "test_key": (test_keys or {}).get(
+                nodeid,
+                _stable_test_key(nodeid),
+            ),
             "test_name": test_name,
             "file": test_file,
             "module": Path(test_file).stem,
@@ -168,6 +398,15 @@ def _build_test_results(raw_tests, descriptions=None):
             "error": errors[0] if errors else None,
             "xfail_reason": xfail_reason,
             "description": (descriptions or {}).get(nodeid, ""),
+            "failure_phase": failed_phase.get("phase"),
+            "failure_type": failed_phase.get("failure_type"),
+            "xfail_marker_present": (xfail_markers or {}).get(nodeid, False),
+            "failure_timestamp": screenshot_data.get("failure_timestamp"),
+            "screenshot_path": screenshot_data.get("screenshot_path"),
+            "screenshot_status": screenshot_data.get(
+                "screenshot_status",
+                "not_captured",
+            ),
         }
 
         if xfail_reason:
@@ -195,6 +434,8 @@ def pytest_sessionfinish(session, exitstatus):
     tests = _build_test_results(
         _dashboard_data["tests"],
         _dashboard_data["descriptions"],
+        _dashboard_data["xfail_markers"],
+        _dashboard_data["test_keys"],
     )
 
     passed = sum(test["status"] == "passed" for test in tests)
