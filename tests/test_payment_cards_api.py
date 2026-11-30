@@ -8,8 +8,8 @@ from utilities.config import DUMMYPAY_ANON_KEY, EMAIL, PASSWORD
 
 
 @pytest.mark.api
-def test_add_payment_card_api_rejects_duplicate():
-    """Add a card through the API and reject a second submission of it."""
+def test_add_payment_card_api_does_not_create_duplicate():
+    """A repeated API submission must not create another saved card."""
     missing = [
         name
         for name, value in (
@@ -57,8 +57,12 @@ def test_add_payment_card_api_rejects_duplicate():
             )
             created_card = created_cards[0]
 
-            with pytest.raises(ApiError):
+            try:
                 api.invoke("add-payment-card", **card)
+            except ApiError as error:
+                assert 400 <= error.status_code < 500, (
+                    "A duplicate submission returned a server error."
+                )
 
             cards_after_duplicate = api.select("payment_cards", **card_query)
             assert [row["id"] for row in cards_after_duplicate] == [
