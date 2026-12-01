@@ -21,6 +21,24 @@ Pushes to the report branch do not trigger the push workflow. The generated PR c
 
 The dedicated report job uses `GITHUB_TOKEN` with `contents`, `issues`, and `pull-requests` write permissions. Enable **Allow GitHub Actions to create and approve pull requests** in repository Actions settings. The pytest jobs receive only read access; fork PR checks receive no secrets.
 
+### Local failure automation
+
+Local test runs do not write to GitHub unless explicitly enabled. To run pytest
+and then synchronize failures, add `--github-failure-automation`:
+
+```powershell
+gh auth login
+python -m pytest --github-failure-automation
+```
+
+The authenticated GitHub account needs permission to write repository contents,
+issues, and pull requests. The automation reuses or creates matching Issues,
+and creates or updates an isolated report branch and review PR. It does not
+commit to or switch the current branch, and never merges a PR. The initial test
+run keeps its original exit status; an eligible bug's strict XFAIL is proposed
+for review in the PR and applies after that PR is merged. Without the option,
+pytest remains local and read-only with respect to GitHub.
+
 ## API transfer test
 
 The API transfer test performs a permanent 100-minor-unit transfer through the

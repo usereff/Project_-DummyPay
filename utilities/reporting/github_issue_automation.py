@@ -52,15 +52,21 @@ class GitHubAPI:
         }
 
     def _request(self, method, path, payload=None):
+        url = f"{self.api_url}/repos/{self.repository}"
+        if path:
+            url = f"{url}/{path}"
         response = self.session.request(
             method,
-            f"{self.api_url}/repos/{self.repository}/{path}",
+            url,
             headers=self.headers,
             json=payload,
             timeout=30,
         )
         response.raise_for_status()
         return response.json() if response.content else None
+
+    def get_repository(self):
+        return self._request("GET", "")
 
     def list_issues(self):
         issues = []
@@ -458,15 +464,21 @@ def _raw_screenshot_url(repository, branch, asset_path):
     )
 
 
-def prepare_failure_assets(report, repository_root, screenshots_root):
+def prepare_failure_assets(
+    report,
+    repository_root,
+    screenshots_root,
+    repository=None,
+    branch=None,
+):
     """Copy sanitized screenshots to the report branch and set stable URLs."""
 
     root = Path(repository_root).resolve()
     source_root = Path(screenshots_root).resolve()
     asset_root = root / "reports" / "failure_screenshots"
     asset_root.mkdir(parents=True, exist_ok=True)
-    repository = os.environ.get("GITHUB_REPOSITORY", "")
-    branch = os.environ.get("REPORT_BRANCH", "")
+    repository = repository or os.environ.get("GITHUB_REPOSITORY", "")
+    branch = branch or os.environ.get("REPORT_BRANCH", "")
 
     for test in report.get("tests", []):
         relative_path = test.get("screenshot_path")
@@ -594,13 +606,20 @@ def _set_output(values):
                 output.write(f"{name}={str(value).lower()}\n")
 
 
-def _write_report(report):
-    REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_FILE.write_text(
+def _write_report(report, report_file=None, dashboard_file=None):
+    output_report = Path(report_file) if report_file else REPORT_FILE
+    output_report.parent.mkdir(parents=True, exist_ok=True)
+    output_report.write_text(
         json.dumps(sanitize_report_data(report), indent=4, ensure_ascii=False),
         encoding="utf-8",
     )
-    generate_dashboard()
+    if report_file or dashboard_file:
+        generate_dashboard(
+            data_file=output_report,
+            output_file=dashboard_file,
+        )
+    else:
+        generate_dashboard()
 
 
 def sync_issues(report, github, run_url):
