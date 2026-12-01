@@ -248,6 +248,7 @@
                     <table>
                         <thead>
                             <tr>
+                                <th>TEST ID / NODE ID</th>
                                 <th>TEST NAME</th>
                                 <th>MODULE</th>
                                 <th>STATUS</th>
@@ -333,6 +334,26 @@ function safeIssueUrl(value) {
             url.protocol !== "https:" ||
             url.hostname !== "github.com" ||
             !/^\/[^/]+\/[^/]+\/issues\/\d+$/.test(url.pathname)
+        ) {
+            return "";
+        }
+        return url.href;
+    } catch {
+        return "";
+    }
+}
+
+function safeScreenshotUrl(value) {
+    try {
+        const url = new URL(value);
+        const pathPrefix =
+            "/usereff/Project_-DummyPay/automation/test-failure-reports/" +
+            "reports/failure_screenshots/";
+        if (
+            url.protocol !== "https:" ||
+            url.hostname !== "raw.githubusercontent.com" ||
+            !url.pathname.startsWith(pathPrefix) ||
+            !url.pathname.endsWith(".png")
         ) {
             return "";
         }
@@ -540,9 +561,11 @@ function renderTestTable() {
     const filtered = tests.filter(test => {
 
         const matchesSearch = [
+            test.test_id,
             test.test_name,
             test.file,
             test.module,
+            test.bug_description,
             ...(test.markers || [])
         ].join(" ").toLowerCase().includes(search);
 
@@ -562,9 +585,11 @@ function renderTestTable() {
 
             const markers = (test.test_type || []).join(", ") || "-";
             const issueUrl = safeIssueUrl(test.issue_url);
+            const testStatus = String(test.status || "unknown").toUpperCase();
 
             return `
                 <tr>
+                    <td><code>${escapeHTML(test.test_id || "-")}</code></td>
                     <td class="test-name">
                         ${escapeHTML(test.test_name)}
                     </td>
@@ -573,7 +598,7 @@ function renderTestTable() {
 
                     <td>
                         <span class="status-badge ${escapeHTML(test.status)}">
-                            ${escapeHTML(test.status)}
+                            ${escapeHTML(testStatus)}
                         </span>
                     </td>
 
@@ -642,13 +667,28 @@ function renderFailures() {
         <div class="failure-card">
             <h3>${escapeHTML(test.test_name)}</h3>
 
+            <p><strong>Test ID / Node ID:</strong> <code>${escapeHTML(test.test_id || "-")}</code></p>
             <p>${escapeHTML(test.file)}</p>
 
-            <p>Status: ${escapeHTML(test.status)} · Priority: ${escapeHTML(test.priority || "unassigned")} · Severity: ${escapeHTML(test.severity || "medium")}</p>
+            <p>Status: ${escapeHTML(String(test.status || "unknown").toUpperCase())} · Priority: ${escapeHTML(test.priority || "unassigned")} · Severity: ${escapeHTML(test.severity || "medium")}</p>
+
+            ${test.bug_description
+                ? `<p><strong>Bug:</strong> ${escapeHTML(test.bug_description)}</p>`
+                : ""}
 
             ${safeIssueUrl(test.issue_url)
                 ? `<p><a href="${escapeHTML(safeIssueUrl(test.issue_url))}" target="_blank" rel="noopener noreferrer">View GitHub issue #${escapeHTML(test.issue_number || "")}</a></p>`
                 : ""}
+
+            ${test.xfail_reason
+                ? `<p><strong>XFAIL reason:</strong> ${escapeHTML(test.xfail_reason)}</p>`
+                : ""}
+
+            ${safeScreenshotUrl(test.screenshot_url)
+                ? `<a href="${escapeHTML(safeScreenshotUrl(test.screenshot_url))}" target="_blank" rel="noopener noreferrer"><img class="failure-screenshot" src="${escapeHTML(safeScreenshotUrl(test.screenshot_url))}" alt="Sanitized failure screenshot for ${escapeHTML(test.test_id || test.test_name)}"></a>`
+                : test.screenshot_path
+                    ? `<p>Failure screenshot captured: ${escapeHTML(test.screenshot_path)}</p>`
+                    : ""}
 
             <pre>${escapeHTML(test.error || test.xfail_reason || "No error details available.")}</pre>
         </div>

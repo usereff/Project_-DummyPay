@@ -606,6 +606,19 @@ tbody tr:hover {
     margin: 8px 0;
 }
 
+.failure-card code {
+    overflow-wrap: anywhere;
+}
+
+.failure-screenshot {
+    display: block;
+    max-width: min(100%, 720px);
+    max-height: 480px;
+    margin: 12px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
 .failure-card pre {
     background: #f8f9fb;
     padding: 15px;

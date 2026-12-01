@@ -8,6 +8,15 @@ from utilities.config import DUMMYPAY_ANON_KEY, EMAIL, PASSWORD
 
 
 @pytest.mark.api
+@pytest.mark.xfail(
+    reason=(
+        "Known bug: the payment-card API does not reject a duplicate card "
+        "submission. GitHub Issue: "
+        "[usereff/Project_-DummyPay#31]"
+        "(https://github.com/usereff/Project_-DummyPay/issues/31)"
+    ),
+    strict=True,
+)
 def test_add_payment_card_api_rejects_duplicate():
     """Add a card through the API and reject a second submission of it."""
     missing = [
