@@ -7,6 +7,7 @@ import requests
 
 from utilities.reporting import github_issue_automation as automation
 from utilities.reporting import dashboard_generator
+from utilities.reporting import local_failure_automation
 from utilities.reporting import pytest_dashboard
 from utilities.reporting.pytest_dashboard import (
     _SCREENSHOT_REDACTION_SCRIPT,
@@ -620,6 +621,262 @@ def test_github_api_reads_and_updates_issue_body():
     assert session.calls[1][2]["json"] == {"body": "Updated description"}
 
 
+def test_github_api_reads_repository_default_branch():
+    session = FakeHTTPSession([
+        FakeResponse(payload={"default_branch": "main"}),
+    ])
+    github = automation.GitHubAPI(
+        "example/project",
+        "token",
+        "https://api.github.com",
+        session=session,
+    )
+
+    assert github.get_repository()["default_branch"] == "main"
+    assert session.calls[0][0:2] == (
+        "GET",
+        "https://api.github.com/repos/example/project",
+    )
+
+
+def test_local_report_branches_are_stable_and_separate_from_ci_branch():
+    assert local_failure_automation._report_branch("main", "main") == (
+        "automation/local-failure-reports/main-"
+        + hashlib.sha256(b"main").hexdigest()[:10]
+    )
+    assert local_failure_automation._report_branch("feature/qa", "main") == (
+        "automation/local-failure-reports/feature-qa-"
+        + hashlib.sha256(b"feature/qa").hexdigest()[:10]
+    )
+
+
+def test_local_issue_sync_ignores_environment_failures():
+    diagnosed = _diagnosed_bug_report()["tests"][0]
+    setup_error = dict(diagnosed)
+    setup_error.update({
+        "test_id": "tests/test_sample.py::test_setup_error",
+        "test_key": "setup-error",
+        "failure_phase": "setup",
+        "failure_type": "RuntimeError",
+        "error": "Browser fixture could not start.",
+    })
+    report = {"tests": [diagnosed, setup_error], "automation": {}}
+    github = FakeGitHubAPI()
+
+    assert local_failure_automation._sync_diagnosed_issues(report, github)
+
+    assert len(github.created_issues) == 1
+    assert github.created_issues[0]["title"].endswith("test_example")
+    assert setup_error.get("issue_url") is None
+
+
+def test_local_issue_sync_skips_when_no_application_bug_is_diagnosed():
+    report = _diagnosed_bug_report()
+    report["tests"][0].update({
+        "failure_phase": "setup",
+        "failure_type": "TimeoutError",
+        "error": "Browser setup timed out.",
+    })
+    github = FakeGitHubAPI()
+
+    assert not local_failure_automation._sync_diagnosed_issues(report, github)
+
+    assert github.created_issues == []
+    assert report["automation"]["issue_sync"] == "not_needed"
+
+
+def test_local_report_worktree_creates_branch_pr_without_live_git(
+    tmp_path, monkeypatch
+):
+    repository_root = tmp_path / "repository"
+    repository_root.mkdir()
+    source_test = repository_root / "tests" / "test_sample.py"
+    source_test.parent.mkdir()
+    source_test.write_text("def test_example():\n    assert True\n", encoding="utf-8")
+    worktree = tmp_path / "worktree"
+    github = FakeGitHubAPI()
+    git_calls = []
+    diff_calls = iter([1, 0])
+
+    def fake_git(_root, *arguments, **_kwargs):
+        git_calls.append(arguments)
+        if arguments[:2] == ("worktree", "add"):
+            target = Path(arguments[3])
+            target.mkdir()
+            (target / "tests").mkdir()
+            (target / "tests" / "test_sample.py").write_text(
+                source_test.read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+        return type(
+            "GitResult",
+            (),
+            {
+                "stdout": "",
+                "returncode": next(diff_calls)
+                if arguments[:2] == ("diff", "--cached")
+                else 0,
+            },
+        )()
+
+    monkeypatch.setattr(local_failure_automation, "_git", fake_git)
+    monkeypatch.setattr(
+        local_failure_automation,
+        "_setup_git_auth",
+        lambda *_args: None,
+    )
+    monkeypatch.setattr(
+        automation,
+        "prepare_failure_assets",
+        lambda *args, **_kwargs: args[0],
+    )
+    monkeypatch.setattr(
+        automation,
+        "apply_xfail_markers",
+        lambda *_args: ([], []),
+    )
+    monkeypatch.setattr(automation, "_write_report", lambda *args: None)
+    monkeypatch.setattr(
+        automation,
+        "attach_screenshots_to_issues",
+        lambda *_args: None,
+    )
+
+    local_failure_automation._prepare_worktree(
+        repository_root,
+        worktree,
+        {"tests": []},
+        github,
+        "example/project",
+        "main",
+        "automation/local-failure-reports/main-test",
+        "mock-token",
+    )
+
+    assert any(call[0] == "push" for call in git_calls)
+    assert len(github.created_pull_requests) == 1
+
+
+def test_local_pytest_hook_requires_explicit_opt_in_and_skips_actions(
+    tmp_path, monkeypatch, capsys
+):
+    class Config:
+        rootpath = tmp_path
+
+        def __init__(self, enabled):
+            self.enabled = enabled
+
+        def getoption(self, _name):
+            return self.enabled
+
+    class Session:
+        def __init__(self, enabled):
+            self.config = Config(enabled)
+
+    calls = []
+    monkeypatch.setattr(
+        local_failure_automation,
+        "run_local_failure_automation",
+        lambda *args: calls.append(args),
+    )
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("DUMMYPAY_TEST_REPORT_PATH", raising=False)
+    monkeypatch.delenv("DUMMYPAY_DASHBOARD_PATH", raising=False)
+
+    local_failure_automation.pytest_sessionfinish(Session(False), 1)
+    assert calls == []
+
+    local_failure_automation.pytest_sessionfinish(Session(True), 1)
+    assert len(calls) == 1
+    assert calls[0][1:] == (
+        tmp_path / "reports" / "test_results.json",
+        tmp_path / "reports" / "dashboard.html",
+    )
+
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    local_failure_automation.pytest_sessionfinish(Session(True), 1)
+    assert len(calls) == 1
+    assert "already handles report publishing" in capsys.readouterr().out
+
+
+def test_local_automation_processes_failures_without_touching_live_git(
+    tmp_path, monkeypatch
+):
+    report_file = tmp_path / "test_results.json"
+    dashboard_file = tmp_path / "dashboard.html"
+    report = _diagnosed_bug_report()
+    report_file.write_text(json.dumps(report), encoding="utf-8")
+
+    class LocalGitHub(FakeGitHubAPI):
+        def get_repository(self):
+            return {"default_branch": "main"}
+
+    github = LocalGitHub()
+    monkeypatch.setattr(
+        local_failure_automation,
+        "_github_token",
+        lambda: "mock-token",
+    )
+    monkeypatch.setattr(
+        local_failure_automation,
+        "_repository_from_remote",
+        lambda _root: "example/project",
+    )
+    git_calls = iter(["feature/qa", "", "abc123"])
+    monkeypatch.setattr(
+        local_failure_automation,
+        "_git",
+        lambda *_args, **_kwargs: type(
+            "GitResult",
+            (),
+            {"stdout": next(git_calls)},
+        )(),
+    )
+    monkeypatch.setattr(automation, "GitHubAPI", lambda *_args: github)
+    monkeypatch.setattr(
+        automation,
+        "sync_issues",
+        lambda value, api, _run_url: (
+            api.create_issue("failure", "details"),
+            value["tests"][0].update({
+                "issue_url": "https://github.com/example/project/issues/99",
+                "issue_number": 99,
+                "xfail_eligible": True,
+            }),
+        ),
+    )
+    publish_calls = []
+    monkeypatch.setattr(
+        local_failure_automation,
+        "_prepare_worktree",
+        lambda *args: publish_calls.append(args),
+    )
+    report_writes = []
+    monkeypatch.setattr(
+        automation,
+        "_write_report",
+        lambda value, report_path, dashboard_path: report_writes.append(
+            (value.copy(), report_path, dashboard_path)
+        ),
+    )
+
+    assert local_failure_automation.run_local_failure_automation(
+        tmp_path,
+        report_file,
+        dashboard_file,
+    )
+    assert len(publish_calls) == 1
+    assert publish_calls[0][5:7] == (
+        "feature/qa",
+        local_failure_automation._report_branch("feature/qa", "main"),
+    )
+    assert report_writes[-1][0]["automation"]["local_automation"] == "completed"
+    assert report_writes[-1][1:] == (
+        report_file.resolve(),
+        dashboard_file.resolve(),
+    )
+
+
 def test_xfail_and_strict_xpass_keep_correct_report_state_and_severity():
     reason = (
         "known currency reset bug "
@@ -1064,6 +1321,7 @@ def test_workflow_keeps_failed_pytest_red_and_scopes_write_permissions():
     assert "reports/failure_screenshots/" in workflow
     assert "prepare-failure-assets" in workflow
     assert "apply-xfails" in workflow
+    assert "automation/local-failure-reports/**" in workflow
     assert "attach-screenshots" in workflow
     assert "git add -f reports/failure_screenshots" in workflow
     dashboard_template = Path(
