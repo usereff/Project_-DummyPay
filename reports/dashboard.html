@@ -615,6 +615,19 @@ tbody tr:hover {
     margin: 8px 0;
 }
 
+.failure-card code {
+    overflow-wrap: anywhere;
+}
+
+.failure-screenshot {
+    display: block;
+    max-width: min(100%, 720px);
+    max-height: 480px;
+    margin: 12px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
 .failure-card pre {
     background: #f8f9fb;
     padding: 15px;
@@ -973,6 +986,7 @@ footer {
                     <table>
                         <thead>
                             <tr>
+                                <th>TEST ID / NODE ID</th>
                                 <th>TEST NAME</th>
                                 <th>MODULE</th>
                                 <th>STATUS</th>
@@ -1024,111 +1038,62 @@ footer {
 <script id="report-data" type="application/json">
 {
   "project": "DummyPay",
-  "started_at": "2026-11-29T21:17:[REDACTED_NUMBER]+02:00",
-  "finished_at": "2026-11-29T21:17:[REDACTED_NUMBER]+02:00",
-  "duration": 0.096,
+  "started_at": "2026-12-02T10:54:[REDACTED_NUMBER]+02:00",
+  "finished_at": "2026-12-02T10:54:[REDACTED_NUMBER]+02:00",
+  "duration": 16.682,
   "environment": {
     "python": "3.15.0",
     "platform": "Windows-[REDACTED_NUMBER]-SP0",
     "pytest": "9.2.0"
   },
   "summary": {
-    "total": 5,
-    "passed": 5,
-    "failed": 0,
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
     "xfailed": 0,
     "xpassed": 0,
     "skipped": 0,
-    "pass_rate": 100.0,
-    "exit_status": 0
+    "pass_rate": 0.0,
+    "exit_status": 1
   },
   "tests": [
     {
-      "test_id": "tests/test_github_issue_automation.py::test_api_unavailable_still_writes_sanitized_dashboard",
-      "test_key": "9c6fb5af687368fcabc0346be92313fd09958374baf9a820f57edeb4cb1b7355",
-      "test_name": "test_api_unavailable_still_writes_sanitized_dashboard",
-      "file": "tests/test_github_issue_automation.py",
-      "module": "test_github_issue_automation",
-      "status": "passed",
-      "duration": 0.069,
-      "markers": [],
-      "test_type": [],
-      "category": [],
-      "priority": "unassigned",
-      "severity": "unassigned",
-      "error": null,
+      "test_id": "tests/test_transaction_history.py::test_th_007_clear_resets_all_history_filters",
+      "test_key": "c809861558702149c67e2b989a37d486839e9de3e5b64f8edc47775b377af532",
+      "test_name": "test_th_007_clear_resets_all_history_filters",
+      "file": "tests/test_transaction_history.py",
+      "module": "test_transaction_history",
+      "status": "failed",
+      "duration": 16.682,
+      "markers": [
+        "medium",
+        "positive",
+        "regression"
+      ],
+      "test_type": [
+        "regression"
+      ],
+      "category": [
+        "positive"
+      ],
+      "priority": "medium",
+      "severity": "medium",
+      "error": "logged_in_page = \u003cPage url='https://dummypay.vercel.app/history'\u003e\n\n    @pytest.mark.regression\n    @pytest.mark.positive\n    @pytest.mark.medium\n    def test_th_007_clear_resets_all_history_filters(logged_in_page):\n        \"\"\"TH-007: Verify Clear resets both date fields and selected filters.\"\"\"\n        history = TransactionHistoryPage(logged_in_page)\n        history.open_history()\n        history.select_type(\"Sent\")\n        history.select_currency(\"EUR\")\n        history.set_date_range(\"[REDACTED_NUMBER]\", \"[REDACTED_NUMBER]\")\n    \n        history.clear_filters()\n    \n        expect(logged_in_page.locator(history.FROM_DATE)).to_have_value(\"\")\n        expect(logged_in_page.locator(history.TO_DATE)).to_have_value(\"\")\n        expect(logged_in_page.locator(history.TYPE_FILTER)).to_contain_text(\"All types\")\n\u003e       expect(history.page.locator(history.CURRENCY_FILTER)).to_contain_text(\n            \"All currencies\"\n        )\nE       AssertionError: Locator expected to contain text 'All currencies'\nE       Actual value: EUR \nE       Call log:\nE         - Expect \"to_contain_text\" locator(\"#filter-currency\") with timeout 5000ms\nE         - waiting for locator(\"#filter-currency\")\nE           14 × locator resolved to \u003cbutton dir=\"ltr\" type=\"button\" role=\"combobox\" data-state=\"closed\" data-size=\"default\" id=\"filter-currency\" aria-expanded=\"false\" aria-autocomplete=\"none\" data-slot=\"select-trigger\" class=\"flex items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-…\u003e…\u003c/button\u003e\nE              - unexpected value \"EUR\"\nE       \nE       Aria snapshot:\nE       - combobox \"Currency\": EUR\n\ntests\\test_transaction_history.py:141: AssertionError",
       "xfail_reason": null,
-      "description": ""
-    },
-    {
-      "test_id": "tests/test_github_issue_automation.py::test_missing_issue_permission_is_reported_after_dashboard_is_saved",
-      "test_key": "25b22e785604978c275140f2dd373135e3423739821d5e6fafb70467e036d943",
-      "test_name": "test_missing_issue_permission_is_reported_after_dashboard_is_saved",
-      "file": "tests/test_github_issue_automation.py",
-      "module": "test_github_issue_automation",
-      "status": "passed",
-      "duration": 0.015,
-      "markers": [],
-      "test_type": [],
-      "category": [],
-      "priority": "unassigned",
-      "severity": "unassigned",
-      "error": null,
-      "xfail_reason": null,
-      "description": ""
-    },
-    {
-      "test_id": "tests/test_github_issue_automation.py::test_report_pull_request_permission_failure_is_nonzero",
-      "test_key": "d140819da4630a5211b0c8b859f7586c9d4daf8d6591fdb99a377e647cb27f7d",
-      "test_name": "test_report_pull_request_permission_failure_is_nonzero",
-      "file": "tests/test_github_issue_automation.py",
-      "module": "test_github_issue_automation",
-      "status": "passed",
-      "duration": 0.009,
-      "markers": [],
-      "test_type": [],
-      "category": [],
-      "priority": "unassigned",
-      "severity": "unassigned",
-      "error": null,
-      "xfail_reason": null,
-      "description": ""
-    },
-    {
-      "test_id": "tests/test_github_issue_automation.py::test_existing_report_pr_is_reused",
-      "test_key": "8a681053d4506a1c33d2711e55a08cd2117fcb08a1629300a8ace46fb450de67",
-      "test_name": "test_existing_report_pr_is_reused",
-      "file": "tests/test_github_issue_automation.py",
-      "module": "test_github_issue_automation",
-      "status": "passed",
-      "duration": 0.001,
-      "markers": [],
-      "test_type": [],
-      "category": [],
-      "priority": "unassigned",
-      "severity": "unassigned",
-      "error": null,
-      "xfail_reason": null,
-      "description": ""
-    },
-    {
-      "test_id": "tests/test_github_issue_automation.py::test_workflow_keeps_failed_pytest_red_and_scopes_write_permissions",
-      "test_key": "70fe461925819dd41d77bc0a306549d4e616d995027605b94b43aabf58cdab62",
-      "test_name": "test_workflow_keeps_failed_pytest_red_and_scopes_write_permissions",
-      "file": "tests/test_github_issue_automation.py",
-      "module": "test_github_issue_automation",
-      "status": "passed",
-      "duration": 0.002,
-      "markers": [],
-      "test_type": [],
-      "category": [],
-      "priority": "unassigned",
-      "severity": "unassigned",
-      "error": null,
-      "xfail_reason": null,
-      "description": ""
+      "description": "TH-007: Verify Clear resets both date fields and selected filters.",
+      "failure_phase": "call",
+      "failure_type": "AssertionError",
+      "xfail_marker_present": false,
+      "failure_timestamp": "2026-12-02T08:54:[REDACTED_NUMBER]+00:00",
+      "screenshot_path": "reports/failure_screenshots/tests_test_transaction_history.py__test_th_007_clear_resets_all_history_filters__20261202T085447.286040Z__c80986155870.png",
+      "screenshot_status": "captured"
     }
-  ]
+  ],
+  "automation": {
+    "issue_sync": "not_needed",
+    "local_automation": "completed"
+  },
+  "commit": "08455635c13171464d2a2fe40e64a4463132d500"
 }
 </script>
 
@@ -1165,6 +1130,26 @@ function safeIssueUrl(value) {
             url.protocol !== "https:" ||
             url.hostname !== "github.com" ||
             !/^\/[^/]+\/[^/]+\/issues\/\d+$/.test(url.pathname)
+        ) {
+            return "";
+        }
+        return url.href;
+    } catch {
+        return "";
+    }
+}
+
+function safeScreenshotUrl(value) {
+    try {
+        const url = new URL(value);
+        const pathPrefix =
+            "/usereff/Project_-DummyPay/automation/test-failure-reports/" +
+            "reports/failure_screenshots/";
+        if (
+            url.protocol !== "https:" ||
+            url.hostname !== "raw.githubusercontent.com" ||
+            !url.pathname.startsWith(pathPrefix) ||
+            !url.pathname.endsWith(".png")
         ) {
             return "";
         }
@@ -1372,9 +1357,11 @@ function renderTestTable() {
     const filtered = tests.filter(test => {
 
         const matchesSearch = [
+            test.test_id,
             test.test_name,
             test.file,
             test.module,
+            test.bug_description,
             ...(test.markers || [])
         ].join(" ").toLowerCase().includes(search);
 
@@ -1394,9 +1381,11 @@ function renderTestTable() {
 
             const markers = (test.test_type || []).join(", ") || "-";
             const issueUrl = safeIssueUrl(test.issue_url);
+            const testStatus = String(test.status || "unknown").toUpperCase();
 
             return `
                 <tr>
+                    <td><code>${escapeHTML(test.test_id || "-")}</code></td>
                     <td class="test-name">
                         ${escapeHTML(test.test_name)}
                     </td>
@@ -1405,7 +1394,7 @@ function renderTestTable() {
 
                     <td>
                         <span class="status-badge ${escapeHTML(test.status)}">
-                            ${escapeHTML(test.status)}
+                            ${escapeHTML(testStatus)}
                         </span>
                     </td>
 
@@ -1474,13 +1463,28 @@ function renderFailures() {
         <div class="failure-card">
             <h3>${escapeHTML(test.test_name)}</h3>
 
+            <p><strong>Test ID / Node ID:</strong> <code>${escapeHTML(test.test_id || "-")}</code></p>
             <p>${escapeHTML(test.file)}</p>
 
-            <p>Status: ${escapeHTML(test.status)} · Priority: ${escapeHTML(test.priority || "unassigned")} · Severity: ${escapeHTML(test.severity || "medium")}</p>
+            <p>Status: ${escapeHTML(String(test.status || "unknown").toUpperCase())} · Priority: ${escapeHTML(test.priority || "unassigned")} · Severity: ${escapeHTML(test.severity || "medium")}</p>
+
+            ${test.bug_description
+                ? `<p><strong>Bug:</strong> ${escapeHTML(test.bug_description)}</p>`
+                : ""}
 
             ${safeIssueUrl(test.issue_url)
                 ? `<p><a href="${escapeHTML(safeIssueUrl(test.issue_url))}" target="_blank" rel="noopener noreferrer">View GitHub issue #${escapeHTML(test.issue_number || "")}</a></p>`
                 : ""}
+
+            ${test.xfail_reason
+                ? `<p><strong>XFAIL reason:</strong> ${escapeHTML(test.xfail_reason)}</p>`
+                : ""}
+
+            ${safeScreenshotUrl(test.screenshot_url)
+                ? `<a href="${escapeHTML(safeScreenshotUrl(test.screenshot_url))}" target="_blank" rel="noopener noreferrer"><img class="failure-screenshot" src="${escapeHTML(safeScreenshotUrl(test.screenshot_url))}" alt="Sanitized failure screenshot for ${escapeHTML(test.test_id || test.test_name)}"></a>`
+                : test.screenshot_path
+                    ? `<p>Failure screenshot captured: ${escapeHTML(test.screenshot_path)}</p>`
+                    : ""}
 
             <pre>${escapeHTML(test.error || test.xfail_reason || "No error details available.")}</pre>
         </div>
