@@ -2269,7 +2269,7 @@
             "xfail_eligible": false,
             "screenshot_asset_path": "reports/failure_screenshots/tests_test_transaction_history.py__test_th_007_clear_resets_all_history_filters__20261202T093945.825179Z__c80986155870__75c56f1fb2976ca11e3b183d052ae9f1566f1d0790a067127cfd1f3666053dfa.png",
             "screenshot_sha256": "75c56f1fb2976ca11e3b183d052ae9f1566f1d0790a067127cfd1f3666053dfa",
-            "screenshot_upload_status": "pending",
+            "screenshot_upload_status": "uploaded",
             "screenshot_url": "https://raw.githubusercontent.com/usereff/Project_-DummyPay/automation/test-failure-reports/reports/failure_screenshots/tests_test_transaction_history.py__test_th_007_clear_resets_all_history_filters__20261202T093945.825179Z__c80986155870__75c56f1fb2976ca11e3b183d052ae9f1566f1d0790a067127cfd1f3666053dfa.png"
         },
         {
@@ -2551,6 +2551,7 @@
     "commit": "59b863753d65ae20a12d911fa5be5d7430f969b4",
     "automation": {
         "issue_sync": "completed",
-        "xfail_persistence": "completed"
+        "xfail_persistence": "completed",
+        "screenshot_upload": "completed"
     }
 }
